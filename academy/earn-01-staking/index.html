@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="earn.staking.meta.title">Staking: Nodra Academy</title>
+<meta name="description" content="Learn where staking rewards come from and what to check before delegating.">
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/academy.css">
+<link rel="stylesheet" href="../assets/css/buying-crypto.css">
+<link rel="stylesheet" href="../assets/css/earn-track.css">
+</head>
+<body>
+
+<nav class="navbar">
+
+    <a href="../index.html" class="logo">
+        <div class="logo-icon"></div>
+        <span class="logo-text">Nodra</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="../index.html#earn" data-i18n="academyNav.modules">Modules</a>
+        <a href="../index.html#paths" data-i18n="academyNav.learningPaths">Learning Paths</a>
+        <a href="#glossary" data-i18n="academyNav.glossary">Glossary</a>
+        <a href="https://github.com/NodraHQ/Nodra" target="_blank" data-i18n="academyNav.github">GitHub</a>
+
+        <div id="nav-auth"></div>
+
+        <div class="language-switch">
+            <button id="lang-en">EN</button>
+            <button id="lang-pt">PT</button>
+        </div>
+
+    </div>
+
+    <div class="reading-progress" aria-hidden="true">
+        <div class="reading-progress__bar" id="readingProgressBar"></div>
+    </div>
+
+</nav>
+
+<main>
+
+    <section class="hero" id="top">
+        <div class="container">
+            <div class="hero-grid">
+
+                <div class="hero-content reveal">
+
+                    <span class="tag" data-i18n="earn.staking.hero.tag">How to Make Your Assets Earn · 01</span>
+
+                    <h1 class="hero-title" data-i18n="earn.staking.hero.title">Staking</h1>
+
+                    <p class="hero-description" data-i18n="earn.staking.hero.description">Learn where staking rewards come from and what to check before delegating.</p>
+
+                    <div class="hero-actions">
+                        <a href="#introduction" class="btn btn-primary" data-i18n="earn.staking.hero.cta">Start reading →</a>
+                        <a href="../index.html#earn" class="btn btn-secondary" data-i18n="earn.staking.hero.back">← Learning path</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-card"><strong data-i18n="earn.staking.hero.stat1.value">Beginner</strong><span data-i18n="earn.staking.hero.stat1.label">Difficulty</span></div>
+                        <div class="stat-card"><strong data-i18n="earn.staking.hero.stat2.value">15 min</strong><span data-i18n="earn.staking.hero.stat2.label">Duration</span></div>
+                        <div class="stat-card"><strong data-i18n="earn.staking.hero.stat3.value">Reading + quiz</strong><span data-i18n="earn.staking.hero.stat3.label">Format</span></div>
+                        <div class="stat-card"><strong data-i18n="earn.staking.hero.stat4.value">7</strong><span data-i18n="earn.staking.hero.stat4.label">Sections</span></div>
+                    </div>
+
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="hero-dashboard glow">
+                        <div class="dashboard-header">
+                            <span class="dashboard-dot"></span>
+                            <span class="dashboard-dot"></span>
+                            <span class="dashboard-dot"></span>
+                        </div>
+                        <div class="dashboard-content">
+                            <div class="buy-mock">
+                                <div class="buy-mock__row"><span class="buy-mock__label" data-i18n="earn.staking.visual.l1">Delegate</span><span class="buy-mock__value" data-i18n="earn.staking.visual.v1">Review validator and commission</span></div>
+                                <div class="buy-mock__row"><span class="buy-mock__label" data-i18n="earn.staking.visual.l2">Earn</span><span class="buy-mock__value" data-i18n="earn.staking.visual.v2">Track rewards in tokens</span></div>
+                                <div class="buy-mock__row"><span class="buy-mock__label" data-i18n="earn.staking.visual.l3">Exit</span><span class="buy-mock__value" data-i18n="earn.staking.visual.v3">Check the unlock period</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="container lesson-layout">
+
+        <aside class="lesson-sidebar" id="sidebar">
+            <nav class="toc" aria-label="Table of contents">
+                <span class="tag" data-i18n="earn.staking.toc.title">Contents</span>
+                <div class="toc__list-wrap" id="tocListWrap">
+                    <span class="toc__indicator" id="tocIndicator" aria-hidden="true"></span>
+                    <ol class="toc__list" id="tocList">
+                        <li><a href="#introduction" data-i18n="earn.staking.toc.introduction">Introduction</a></li>
+                        <li><a href="#example" data-i18n="earn.staking.toc.example">Worked example</a></li>
+                        <li><a href="#risks" data-i18n="earn.staking.toc.risks">Before you start</a></li>
+                        <li><a href="#walkthrough" data-i18n="earn.staking.toc.walkthrough">Step by step</a></li>
+                        <li><a href="#summary" data-i18n="earn.staking.toc.summary">Summary</a></li>
+                        <li><a href="#glossary" data-i18n="earn.staking.toc.glossary">Glossary</a></li>
+                        <li><a href="#quiz" data-i18n="earn.staking.toc.quiz">Quiz</a></li>
+                    </ol>
+                </div>
+            </nav>
+        </aside>
+
+        <article class="lesson-content">
+
+            <section class="section lesson-section reveal" id="introduction">
+                <span class="tag" data-i18n="earn.staking.introduction.eyebrow">01. Introduction</span>
+                <h2 class="section-title" data-i18n="earn.staking.introduction.title">Introduction</h2>
+                <p class="section-description" data-i18n="earn.staking.introduction.body">In a proof-of-stake network, validators help confirm transactions and put tokens at risk under the network's rules. Some networks let you delegate tokens so a validator can use their staking weight without you running a validator. The protocol determines rewards and penalties. Read the rules of the specific network before comparing any rates.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="example">
+                <span class="tag" data-i18n="earn.staking.example.eyebrow">02. Worked example</span>
+                <h2 class="section-title" data-i18n="earn.staking.example.title">Worked example</h2>
+                <p class="section-description" data-i18n="earn.staking.example.body">Suppose you delegate 100 tokens and the net reward rate remains equivalent to 5% per year. Over six months, a simple estimate is 2.5 tokens before any extra fees. If the token price falls from $10 to $8, those 102.5 tokens are worth $820, compared with $1,000 at the start. Rewards in tokens and return in money tell different stories.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="risks">
+                <span class="tag" data-i18n="earn.staking.risks.eyebrow">03. Before you start</span>
+                <h2 class="section-title" data-i18n="earn.staking.risks.title">Before you start</h2>
+                <p class="section-description" data-i18n="earn.staking.risks.p1">Check who controls the tokens. Native delegation, staking through a custodian and liquid staking have different rules. Custodial staking adds exposure to the provider. Liquid staking can add smart-contract risk and a receipt token whose price may diverge from the underlying asset.</p>
+                <p class="section-description" data-i18n="earn.staking.risks.p2">Read how rewards, validator commission and penalties work. Some networks penalize validator misconduct through slashing. Check whether penalties affect delegators and whether exiting requires a waiting period.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="walkthrough">
+                <span class="tag" data-i18n="earn.staking.walkthrough.eyebrow">04. Step by step</span>
+                <h2 class="section-title" data-i18n="earn.staking.walkthrough.title">Step by step</h2>
+                <p class="section-description" data-i18n="earn.staking.walkthrough.intro">Use this walkthrough to recognize the key information on each screen. Button names and fees vary by platform and network.</p>
+                <h3 class="section-description step-title" data-i18n="earn.staking.step.1.title">1. Choose a validator</h3>
+                <p class="section-description" data-i18n="earn.staking.step.1.body">Open the official staking interface for the chosen network. Compare validator commission, reliability and the network's penalty rules.</p>
+                <figure class="card step-figure" data-screenshot="staking-01">
+                    <!-- Replace this placeholder with an actual screenshot using the step-shot class. -->
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.staking.step.1.placeholder">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.staking.step.1.caption">Validator list showing commission and status.</figcaption>
+                </figure>
+                <h3 class="section-description step-title" data-i18n="earn.staking.step.2.title">2. Review the delegation</h3>
+                <p class="section-description" data-i18n="earn.staking.step.2.body">Enter the amount. Check the selected validator, network fee and remaining wallet balance. Review the transaction before signing.</p>
+                <figure class="card step-figure" data-screenshot="staking-02">
+                    <!-- Replace this placeholder with an actual screenshot using the step-shot class. -->
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.staking.step.2.placeholder">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.staking.step.2.caption">Delegation preview with validator, amount and network fee.</figcaption>
+                </figure>
+                <h3 class="section-description step-title" data-i18n="earn.staking.step.3.title">3. Find the position and check the exit</h3>
+                <p class="section-description" data-i18n="earn.staking.step.3.body">Find the active position and its rewards. Open the unstaking preview to see when the tokens become available. Network rules determine whether rewards accrue during that period.</p>
+                <figure class="card step-figure" data-screenshot="staking-03">
+                    <!-- Replace this placeholder with an actual screenshot using the step-shot class. -->
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.staking.step.3.placeholder">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.staking.step.3.caption">Active position and unstaking preview showing the estimated wait or release date.</figcaption>
+                </figure>
+            </section>
+
+            <section class="section lesson-section reveal" id="summary">
+                <span class="tag" data-i18n="earn.staking.summary.eyebrow">05. Summary</span>
+                <h2 class="section-title" data-i18n="earn.staking.summary.title">Summary</h2>
+                <p class="section-description" data-i18n="earn.staking.summary.body">Staking rewards are paid in tokens. Check the validator, fees and withdrawal rules, and account for changes in the token's market price.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="glossary">
+                <span class="tag" data-i18n="earn.staking.glossary.eyebrow">06. Glossary</span>
+                <h2 class="section-title" data-i18n="earn.staking.glossary.title">Glossary</h2>
+                <dl class="glossary-list">
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.staking.glossary.1.term">Validator</dt>
+                <dd data-i18n="earn.staking.glossary.1.definition">A participant that helps confirm transactions under the network's rules.</dd>
+                </div>
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.staking.glossary.2.term">Delegation</dt>
+                <dd data-i18n="earn.staking.glossary.2.definition">Assigning staking weight to a validator under the protocol's rules.</dd>
+                </div>
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.staking.glossary.3.term">Unbonding</dt>
+                <dd data-i18n="earn.staking.glossary.3.definition">The waiting period some networks impose before unstaked tokens become available.</dd>
+                </div>
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.staking.glossary.4.term">Slashing</dt>
+                <dd data-i18n="earn.staking.glossary.4.definition">A protocol penalty that can take part of the stake for certain validator violations.</dd>
+                </div>
+                </dl>
+            </section>
+
+            <section class="section lesson-section reveal" id="quiz">
+                <span class="tag" data-i18n="earn.staking.quiz.eyebrow">07. Quiz</span>
+                <h2 class="section-title" data-i18n="earn.staking.quiz.title">Quiz</h2>
+                <p class="section-description" data-i18n="earn.staking.quiz.intro">Check what you learned with three practice questions.</p>
+                <div class="quiz-list" id="quizList">
+                <div class="card quiz-item" data-quiz-item>
+                <h3 class="quiz-item__question" id="staking-q1" data-i18n="earn.staking.quiz.q1">1. What produces staking rewards?</h3>
+                <div class="quiz-item__options" role="group" aria-labelledby="staking-q1">
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q1.option1">A. The token's market price rising</button>
+                <button type="button" class="quiz-option" data-correct="true" data-i18n="earn.staking.quiz.q1.option2">B. Participation in network validation under the protocol's rules</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q1.option3">C. Interest from lending stablecoins</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q1.option4">D. Trading fees from a liquidity pool</button>
+                </div>
+                <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.staking.quiz.correct">Correct.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.staking.quiz.q1.incorrect">Review <a href="#introduction">Introduction</a>.</p>
+                </div>
+                <div class="card quiz-item" data-quiz-item>
+                <h3 class="quiz-item__question" id="staking-q2" data-i18n="earn.staking.quiz.q2">2. What can happen even if your token balance grows?</h3>
+                <div class="quiz-item__options" role="group" aria-labelledby="staking-q2">
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q2.option1">A. Your token-denominated rewards become guaranteed</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q2.option2">B. Your validator's commission goes to zero</button>
+                <button type="button" class="quiz-option" data-correct="true" data-i18n="earn.staking.quiz.q2.option3">C. The position may lose value in money if the token price falls</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q2.option4">D. The protocol releases the entire stake immediately</button>
+                </div>
+                <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.staking.quiz.correct">Correct.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.staking.quiz.q2.incorrect">Review <a href="#example">Worked example</a>.</p>
+                </div>
+                <div class="card quiz-item" data-quiz-item>
+                <h3 class="quiz-item__question" id="staking-q3" data-i18n="earn.staking.quiz.q3">3. What do you check before exiting a staking position?</h3>
+                <div class="quiz-item__options" role="group" aria-labelledby="staking-q3">
+                <button type="button" class="quiz-option" data-correct="true" data-i18n="earn.staking.quiz.q3.option1">A. The waiting period and when the tokens will be available</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q3.option2">B. The pool's trading fee tier</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q3.option3">C. The borrower's liquidation threshold</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q3.option4">D. The price spread on another exchange</button>
+                </div>
+                <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.staking.quiz.correct">Correct.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.staking.quiz.q3.incorrect">Review <a href="#walkthrough">Step by step</a>.</p>
+                </div>
+                <div class="card quiz-summary" id="quizSummary" hidden>
+                <p class="quiz-summary__text">
+                <span data-i18n="earn.staking.quiz.summaryPrefix">You got</span>
+                <strong class="quiz-summary__score" id="quizScore">0</strong>
+                <span data-i18n="earn.staking.quiz.summaryMiddle">out of</span>
+                <strong class="quiz-summary__score" id="quizTotal">3</strong>
+                <span data-i18n="earn.staking.quiz.summarySuffix">questions right.</span>
+                </p>
+                <button type="button" class="btn btn-secondary" id="quizResetBtn" data-i18n="earn.staking.quiz.reset">Try again</button>
+                </div>
+                </div>
+            </section>
+
+            <nav class="lesson-pagination" aria-label="Lesson pagination">
+                <a href="../index.html#earn" class="btn btn-secondary" data-i18n="earn.staking.pagination.back">← Learning path</a>
+                <a href="../earn-02-lending/index.html" class="btn btn-primary" data-i18n="earn.staking.pagination.next">Next: Lending →</a>
+            </nav>
+        </article>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <h3 data-i18n="footer.title">Nodra</h3>
+                <span data-i18n="footer.subtitle">Knowledge before Capital.</span>
+            </div>
+
+            <div class="footer-links">
+                <a href="../index.html#earn" data-i18n="academyNav.modules">Modules</a>
+                <a href="../index.html#paths" data-i18n="academyNav.learningPaths">Learning Paths</a>
+                <a href="#glossary" data-i18n="academyNav.glossary">Glossary</a>
+                <a href="https://github.com/NodraHQ/Nodra" target="_blank" data-i18n="academyNav.github">GitHub</a>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
+<script defer src="../assets/js/supabase-client.js"></script>
+<script defer src="../assets/js/navAuth.js" data-account-url="../../account/index.html"></script>
+<script defer src="../assets/js/translations.js"></script>
+<script defer src="../assets/js/academy.js"></script>
+<script defer src="../assets/js/buying-crypto.js"></script>
+</body>
+</html>

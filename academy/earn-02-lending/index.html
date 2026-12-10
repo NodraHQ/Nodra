@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="earn.lending.meta.title">Lending: Nodra Academy</title>
+<meta name="description" content="See how suppliers earn interest and when they can withdraw from a lending market.">
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/academy.css">
+<link rel="stylesheet" href="../assets/css/buying-crypto.css">
+<link rel="stylesheet" href="../assets/css/earn-track.css">
+</head>
+<body>
+
+<nav class="navbar">
+
+    <a href="../index.html" class="logo">
+        <div class="logo-icon"></div>
+        <span class="logo-text">Nodra</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="../index.html#earn" data-i18n="academyNav.modules">Modules</a>
+        <a href="../index.html#paths" data-i18n="academyNav.learningPaths">Learning Paths</a>
+        <a href="#glossary" data-i18n="academyNav.glossary">Glossary</a>
+        <a href="https://github.com/NodraHQ/Nodra" target="_blank" data-i18n="academyNav.github">GitHub</a>
+
+        <div id="nav-auth"></div>
+
+        <div class="language-switch">
+            <button id="lang-en">EN</button>
+            <button id="lang-pt">PT</button>
+        </div>
+
+    </div>
+
+    <div class="reading-progress" aria-hidden="true">
+        <div class="reading-progress__bar" id="readingProgressBar"></div>
+    </div>
+
+</nav>
+
+<main>
+
+    <section class="hero" id="top">
+        <div class="container">
+            <div class="hero-grid">
+
+                <div class="hero-content reveal">
+
+                    <span class="tag" data-i18n="earn.lending.hero.tag">How to Make Your Assets Earn · 02</span>
+
+                    <h1 class="hero-title" data-i18n="earn.lending.hero.title">Lending</h1>
+
+                    <p class="hero-description" data-i18n="earn.lending.hero.description">See how suppliers earn interest and when they can withdraw from a lending market.</p>
+
+                    <div class="hero-actions">
+                        <a href="#introduction" class="btn btn-primary" data-i18n="earn.lending.hero.cta">Start reading →</a>
+                        <a href="../index.html#earn" class="btn btn-secondary" data-i18n="earn.lending.hero.back">← Learning path</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-card"><strong data-i18n="earn.lending.hero.stat1.value">Beginner</strong><span data-i18n="earn.lending.hero.stat1.label">Difficulty</span></div>
+                        <div class="stat-card"><strong data-i18n="earn.lending.hero.stat2.value">15 min</strong><span data-i18n="earn.lending.hero.stat2.label">Duration</span></div>
+                        <div class="stat-card"><strong data-i18n="earn.lending.hero.stat3.value">Reading + quiz</strong><span data-i18n="earn.lending.hero.stat3.label">Format</span></div>
+                        <div class="stat-card"><strong data-i18n="earn.lending.hero.stat4.value">7</strong><span data-i18n="earn.lending.hero.stat4.label">Sections</span></div>
+                    </div>
+
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="hero-dashboard glow">
+                        <div class="dashboard-header">
+                            <span class="dashboard-dot"></span>
+                            <span class="dashboard-dot"></span>
+                            <span class="dashboard-dot"></span>
+                        </div>
+                        <div class="dashboard-content">
+                            <div class="buy-mock">
+                                <div class="buy-mock__row"><span class="buy-mock__label" data-i18n="earn.lending.visual.l1">Supply</span><span class="buy-mock__value" data-i18n="earn.lending.visual.v1">Deposit an asset</span></div>
+                                <div class="buy-mock__row"><span class="buy-mock__label" data-i18n="earn.lending.visual.l2">Earn</span><span class="buy-mock__value" data-i18n="earn.lending.visual.v2">Track the variable rate</span></div>
+                                <div class="buy-mock__row"><span class="buy-mock__label" data-i18n="earn.lending.visual.l3">Withdraw</span><span class="buy-mock__value" data-i18n="earn.lending.visual.v3">Check available liquidity</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="container lesson-layout">
+
+        <aside class="lesson-sidebar" id="sidebar">
+            <nav class="toc" aria-label="Table of contents">
+                <span class="tag" data-i18n="earn.lending.toc.title">Contents</span>
+                <div class="toc__list-wrap" id="tocListWrap">
+                    <span class="toc__indicator" id="tocIndicator" aria-hidden="true"></span>
+                    <ol class="toc__list" id="tocList">
+                        <li><a href="#introduction" data-i18n="earn.lending.toc.introduction">Introduction</a></li>
+                        <li><a href="#example" data-i18n="earn.lending.toc.example">Worked example</a></li>
+                        <li><a href="#risks" data-i18n="earn.lending.toc.risks">Before you start</a></li>
+                        <li><a href="#walkthrough" data-i18n="earn.lending.toc.walkthrough">Step by step</a></li>
+                        <li><a href="#summary" data-i18n="earn.lending.toc.summary">Summary</a></li>
+                        <li><a href="#glossary" data-i18n="earn.lending.toc.glossary">Glossary</a></li>
+                        <li><a href="#quiz" data-i18n="earn.lending.toc.quiz">Quiz</a></li>
+                    </ol>
+                </div>
+            </nav>
+        </aside>
+
+        <article class="lesson-content">
+
+            <section class="section lesson-section reveal" id="introduction">
+                <span class="tag" data-i18n="earn.lending.introduction.eyebrow">01. Introduction</span>
+                <h2 class="section-title" data-i18n="earn.lending.introduction.title">Introduction</h2>
+                <p class="section-description" data-i18n="earn.lending.introduction.body">To supply an asset in a DeFi lending market, you deposit it into a smart contract from which borrowers can borrow. What you earn comes mainly from borrower interest after protocol deductions. Some markets also offer temporary token incentives. Supply rates typically change with utilization, the share of available supply that has been borrowed.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="example">
+                <span class="tag" data-i18n="earn.lending.example.eyebrow">02. Worked example</span>
+                <h2 class="section-title" data-i18n="earn.lending.example.title">Worked example</h2>
+                <p class="section-description" data-i18n="earn.lending.example.body">Suppose you supply 1,000 USDC at an illustrative annualized rate of 4%. If that rate stayed constant for three months, simple interest would be about 10 USDC before fees. If most of the market's assets are currently borrowed, you may be able to withdraw only part of your position until more liquidity becomes available.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="risks">
+                <span class="tag" data-i18n="earn.lending.risks.eyebrow">03. Before you start</span>
+                <h2 class="section-title" data-i18n="earn.lending.risks.title">Before you start</h2>
+                <p class="section-description" data-i18n="earn.lending.risks.p1">Borrowers usually pledge collateral. If its value drops too far relative to their debt, the protocol can liquidate part of the collateral to repay the loan. A position used only to supply assets has no borrowing debt of its own. Borrowing against that supply changes your risk.</p>
+                <p class="section-description" data-i18n="earn.lending.risks.p2">Collateral and liquidation help manage default risk. Suppliers still face smart-contract failures, price-feed errors, bad debt, limited withdrawal liquidity and the possibility that an asset such as a stablecoin loses its peg.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="walkthrough">
+                <span class="tag" data-i18n="earn.lending.walkthrough.eyebrow">04. Step by step</span>
+                <h2 class="section-title" data-i18n="earn.lending.walkthrough.title">Step by step</h2>
+                <p class="section-description" data-i18n="earn.lending.walkthrough.intro">Use this walkthrough to recognize the key information on each screen. Button names and fees vary by platform and network.</p>
+                <h3 class="section-description step-title" data-i18n="earn.lending.step.1.title">1. Read the market</h3>
+                <p class="section-description" data-i18n="earn.lending.step.1.body">Open the official interface and confirm the network and asset. Find the supply rate and available liquidity. Look for incentives that contribute to the displayed rate.</p>
+                <figure class="card step-figure" data-screenshot="lending-01">
+                    <!-- Replace this placeholder with an actual screenshot using the step-shot class. -->
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.lending.step.1.placeholder">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.lending.step.1.caption">Asset market showing the supply rate and available liquidity.</figcaption>
+                </figure>
+                <h3 class="section-description step-title" data-i18n="earn.lending.step.2.title">2. Review the supply</h3>
+                <p class="section-description" data-i18n="earn.lending.step.2.body">Enter the amount under Supply or Deposit. Review any token approval and check which contract can spend the token and how much. Review the asset, network fee and amount before confirming the supply transaction.</p>
+                <figure class="card step-figure" data-screenshot="lending-02">
+                    <!-- Replace this placeholder with an actual screenshot using the step-shot class. -->
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.lending.step.2.placeholder">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.lending.step.2.caption">Supply preview showing the selected asset, amount and network fee.</figcaption>
+                </figure>
+                <h3 class="section-description step-title" data-i18n="earn.lending.step.3.title">3. Find the position and check withdrawals</h3>
+                <p class="section-description" data-i18n="earn.lending.step.3.body">In the dashboard, find the supplied balance and current rate. Open Withdraw and check the available amount. If that deposit backs a loan, also check the impact on your collateral before withdrawing.</p>
+                <figure class="card step-figure" data-screenshot="lending-03">
+                    <!-- Replace this placeholder with an actual screenshot using the step-shot class. -->
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.lending.step.3.placeholder">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.lending.step.3.caption">Supplied position and withdrawal preview showing the available amount.</figcaption>
+                </figure>
+            </section>
+
+            <section class="section lesson-section reveal" id="summary">
+                <span class="tag" data-i18n="earn.lending.summary.eyebrow">05. Summary</span>
+                <h2 class="section-title" data-i18n="earn.lending.summary.title">Summary</h2>
+                <p class="section-description" data-i18n="earn.lending.summary.body">Supply rates vary with the lending market. Look at available liquidity before depositing and distinguish supplying from borrowing against your deposit.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="glossary">
+                <span class="tag" data-i18n="earn.lending.glossary.eyebrow">06. Glossary</span>
+                <h2 class="section-title" data-i18n="earn.lending.glossary.title">Glossary</h2>
+                <dl class="glossary-list">
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.lending.glossary.1.term">Supply rate</dt>
+                <dd data-i18n="earn.lending.glossary.1.definition">Annualized estimate of the interest paid to suppliers.</dd>
+                </div>
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.lending.glossary.2.term">Utilization</dt>
+                <dd data-i18n="earn.lending.glossary.2.definition">The share of supplied assets that borrowers have borrowed.</dd>
+                </div>
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.lending.glossary.3.term">Collateral</dt>
+                <dd data-i18n="earn.lending.glossary.3.definition">Assets pledged to secure a loan.</dd>
+                </div>
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.lending.glossary.4.term">Liquidation</dt>
+                <dd data-i18n="earn.lending.glossary.4.definition">Use of collateral to repay debt when a position breaches the market's risk limit.</dd>
+                </div>
+                </dl>
+            </section>
+
+            <section class="section lesson-section reveal" id="quiz">
+                <span class="tag" data-i18n="earn.lending.quiz.eyebrow">07. Quiz</span>
+                <h2 class="section-title" data-i18n="earn.lending.quiz.title">Quiz</h2>
+                <p class="section-description" data-i18n="earn.lending.quiz.intro">Check what you learned with three practice questions.</p>
+                <div class="quiz-list" id="quizList">
+                <div class="card quiz-item" data-quiz-item>
+                <h3 class="quiz-item__question" id="lending-q1" data-i18n="earn.lending.quiz.q1">1. What is the main source of interest for suppliers?</h3>
+                <div class="quiz-item__options" role="group" aria-labelledby="lending-q1">
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q1.option1">A. Validator commissions</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q1.option2">B. Fees for swaps on an unrelated exchange</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q1.option3">C. An automatic increase in the asset's price</button>
+                <button type="button" class="quiz-option" data-correct="true" data-i18n="earn.lending.quiz.q1.option4">D. Interest from borrowers in the market</button>
+                </div>
+                <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.lending.quiz.correct">Correct.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.lending.quiz.q1.incorrect">Review <a href="#introduction">Introduction</a>.</p>
+                </div>
+                <div class="card quiz-item" data-quiz-item>
+                <h3 class="quiz-item__question" id="lending-q2" data-i18n="earn.lending.quiz.q2">2. Which position can be liquidated when collateral falls too far?</h3>
+                <div class="quiz-item__options" role="group" aria-labelledby="lending-q2">
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q2.option1">A. An unused wallet balance</button>
+                <button type="button" class="quiz-option" data-correct="true" data-i18n="earn.lending.quiz.q2.option2">B. A borrowing position whose collateral no longer meets the threshold</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q2.option3">C. Any supply-only position with no debt</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q2.option4">D. Any position whose supply rate decreases</button>
+                </div>
+                <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.lending.quiz.correct">Correct.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.lending.quiz.q2.incorrect">Review <a href="#risks">Before you start</a>.</p>
+                </div>
+                <div class="card quiz-item" data-quiz-item>
+                <h3 class="quiz-item__question" id="lending-q3" data-i18n="earn.lending.quiz.q3">3. What can limit an immediate withdrawal?</h3>
+                <div class="quiz-item__options" role="group" aria-labelledby="lending-q3">
+                <button type="button" class="quiz-option" data-correct="true" data-i18n="earn.lending.quiz.q3.option1">A. A high percentage of the market's supply is out on loan</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q3.option2">B. The deposit was made in the same wallet</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q3.option3">C. The asset has a price quoted in dollars</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q3.option4">D. The supplier did not borrow against the deposit</button>
+                </div>
+                <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.lending.quiz.correct">Correct.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.lending.quiz.q3.incorrect">Review <a href="#example">Worked example</a>.</p>
+                </div>
+                <div class="card quiz-summary" id="quizSummary" hidden>
+                <p class="quiz-summary__text">
+                <span data-i18n="earn.lending.quiz.summaryPrefix">You got</span>
+                <strong class="quiz-summary__score" id="quizScore">0</strong>
+                <span data-i18n="earn.lending.quiz.summaryMiddle">out of</span>
+                <strong class="quiz-summary__score" id="quizTotal">3</strong>
+                <span data-i18n="earn.lending.quiz.summarySuffix">questions right.</span>
+                </p>
+                <button type="button" class="btn btn-secondary" id="quizResetBtn" data-i18n="earn.lending.quiz.reset">Try again</button>
+                </div>
+                </div>
+            </section>
+
+            <nav class="lesson-pagination" aria-label="Lesson pagination">
+                <a href="../index.html#earn" class="btn btn-secondary" data-i18n="earn.lending.pagination.back">← Learning path</a>
+                <a href="../earn-03-liquidity/index.html" class="btn btn-primary" data-i18n="earn.lending.pagination.next">Next: Liquidity Pools →</a>
+            </nav>
+        </article>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <h3 data-i18n="footer.title">Nodra</h3>
+                <span data-i18n="footer.subtitle">Knowledge before Capital.</span>
+            </div>
+
+            <div class="footer-links">
+                <a href="../index.html#earn" data-i18n="academyNav.modules">Modules</a>
+                <a href="../index.html#paths" data-i18n="academyNav.learningPaths">Learning Paths</a>
+                <a href="#glossary" data-i18n="academyNav.glossary">Glossary</a>
+                <a href="https://github.com/NodraHQ/Nodra" target="_blank" data-i18n="academyNav.github">GitHub</a>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
+<script defer src="../assets/js/supabase-client.js"></script>
+<script defer src="../assets/js/navAuth.js" data-account-url="../../account/index.html"></script>
+<script defer src="../assets/js/translations.js"></script>
+<script defer src="../assets/js/academy.js"></script>
+<script defer src="../assets/js/buying-crypto.js"></script>
+</body>
+</html>

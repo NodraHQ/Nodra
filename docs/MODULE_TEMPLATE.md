@@ -21,6 +21,7 @@ The overall structure remains identical.
 
 - **Crypto A to Z**: use [Stablecoins](../academy/08-stablecoins/index.html) as the module reference. Quiz completion can grant a badge via `academy-grant-module-badge` to a signed-in, non-anonymous user. Adding another badge would require an explicit update to the supported module list and badge configuration.
 - **Your First Cryptos**: use [Buying](../academy/first-crypto-01-buying/index.html) as the lesson reference. The quiz completes in the browser and has no module badge grant.
+- **How to Make Your Assets Earn**: use [Staking](../academy/earn-01-staking/index.html) as the lesson reference. This track uses practice quizzes and the screenshot figure pattern in its walkthroughs.
 
 # Module Information
 

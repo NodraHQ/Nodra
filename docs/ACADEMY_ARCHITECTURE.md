@@ -72,6 +72,7 @@ Keep Academy content and static assets inside `academy/`. Shared account links r
 
 - **Crypto A to Z** has ten modules, from Blockchain through Final Project. It includes Stablecoins and Security. Signed-in users earn one in-app badge per completed quiz. Final Project is the tenth badge.
 - **Your First Cryptos** has three modules on buying, wallets and P2P. Each has a quiz. This track has no module badge grants.
+- **How to Make Your Assets Earn** has three introductory modules on staking, lending and liquidity pools. Each includes a worked example, a walkthrough and a practice quiz.
 
 Each module is an independent page.
 
@@ -321,7 +322,7 @@ Never merge two modules' translation files into one.
 
 # Quiz System
 
-Every module includes one quiz. The [Module template](MODULE_TEMPLATE.md) defines the two reference pages and badge behavior.
+Every module includes one quiz. The [Module template](MODULE_TEMPLATE.md) defines the reference pages and badge behavior.
 
 The quiz must follow the same interaction pattern used throughout the Academy.
 

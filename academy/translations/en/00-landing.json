@@ -8,7 +8,7 @@
   "academyHero.tag": "THE NODRA ACADEMY",
   "academyHero.title": "Learn Blockchain<br><span>The Right</span><br>Way.",
   "academyHero.tracksStat.subtitle": "Tracks",
-  "academyHero.tracksStat.title": "2",
+  "academyHero.tracksStat.title": "3",
   "dashboard.assets": "○ Assets",
   "dashboard.blockchain": "✓ Blockchain",
   "dashboard.footer": "Foundations → DeFi → Security",
@@ -85,5 +85,14 @@
   "tracks.foundations.description": "Blocks, consensus, wallets, networks and asset types: the base every other track builds on.",
   "tracks.foundations.title": "Blockchain Foundations",
   "tracks.security.count": "2 Modules",
-  "tracks.security.description": "Threat models, common exploits, and a final project that ties every track together."
+  "tracks.security.description": "Threat models, common exploits, and a final project that ties every track together.",
+  "journey.earn.title": "How to Make Your Assets Earn",
+  "journey.earn.description": "Introduction to staking, lending and liquidity pools.",
+  "journey.earn.count": "3 Modules",
+  "module.earn.staking.title": "Staking",
+  "module.earn.staking.description": "Learn where staking rewards come from and what to check before delegating.",
+  "module.earn.lending.title": "Lending",
+  "module.earn.lending.description": "See how suppliers earn interest and when they can withdraw from a lending market.",
+  "module.earn.liquidity.title": "Liquidity Pools",
+  "module.earn.liquidity.description": "Understand trading fees, changing token balances and impermanent loss."
 }

@@ -87,12 +87,13 @@ navbar.classList.remove("navbar-solid");
 // ------------------------------------------------------------------
 // Pastas da home (Cripto de A a Z e Suas Primeiras Criptos): cada card
 // abre/fecha a sua lista de modulos (so uma aberta por vez). Abrem
-// sozinhas se chegarem por #modules ou #first (menu/rodape).
+// sozinhas ao abrir o endereço de uma trilha.
 // ------------------------------------------------------------------
 (function () {
     const folders = [
         { toggle: document.getElementById("folder-toggle"), panel: document.getElementById("modules"), hash: "#modules" },
-        { toggle: document.getElementById("first-toggle"), panel: document.getElementById("first-modules"), hash: "#first" }
+        { toggle: document.getElementById("first-toggle"), panel: document.getElementById("first-modules"), hash: "#first" },
+        { toggle: document.getElementById("earn-toggle"), panel: document.getElementById("earn-modules"), hash: "#earn" }
     ].filter((f) => f.toggle && f.panel);
 
     if (!folders.length) return;

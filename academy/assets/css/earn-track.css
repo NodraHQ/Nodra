@@ -1,0 +1,26 @@
+.earn-screenshot-placeholder {
+    display: grid;
+    place-items: center;
+    min-height: clamp(150px, 40vw, 360px);
+    padding: var(--space-4);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md, 12px);
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .lesson-sidebar {
+        min-width: 0;
+        margin-inline: 0;
+        padding-inline: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 6px 8px;
+        font-size: 13px;
+    }
+}

@@ -33,6 +33,8 @@ A free learning platform designed to help anyone understand blockchain from the 
 
 **Your First Cryptos** has three modules on buying, wallets, and peer-to-peer trading.
 
+[**How to Make Your Assets Earn**](academy/index.html#earn) covers staking, lending and liquidity pools in three introductory modules.
+
 ### 🎮 NDQuest
 
 Nodra's game platform: quizzes, party games and live activations built for events, communities and creators. Sponsor-brandable, with white-label theming and question packs per company.

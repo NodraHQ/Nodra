@@ -67,7 +67,7 @@
                         <span data-i18n="stats.language.subtitle">Languages</span>
                     </div>
                     <div class="stat-card">
-                        <strong data-i18n="academyHero.tracksStat.title">2</strong>
+                        <strong data-i18n="academyHero.tracksStat.title">3</strong>
                         <span data-i18n="academyHero.tracksStat.subtitle">Tracks</span>
                     </div>
                 </div>
@@ -132,6 +132,13 @@
                 <div class="track-card__count" data-i18n="journey.first.count">3 Modules</div>
                 <h3 data-i18n="journey.first.title">Your First Cryptos</h3>
                 <p data-i18n="journey.first.description">How to buy, store and trade your first assets: exchanges, wallets and P2P.</p>
+                <span class="track-card__toggle"><span class="when-closed" data-i18n="journey.show">View modules</span><span class="when-open" data-i18n="journey.hide">Hide modules</span><i class="chev" aria-hidden="true"></i></span>
+            </button>
+
+            <button type="button" class="track-card track-card--folder glow" id="earn-toggle" aria-expanded="false" aria-controls="earn-modules">
+                <div class="track-card__count" data-i18n="journey.earn.count">3 Modules</div>
+                <h3 data-i18n="journey.earn.title">How to Make Your Assets Earn</h3>
+                <p data-i18n="journey.earn.description">Introduction to staking, lending and liquidity pools.</p>
                 <span class="track-card__toggle"><span class="when-closed" data-i18n="journey.show">View modules</span><span class="when-open" data-i18n="journey.hide">Hide modules</span><i class="chev" aria-hidden="true"></i></span>
             </button>
 
@@ -296,6 +303,47 @@
                         <span class="folder-row__body">
                             <strong data-i18n="module.first.p2p.title"></strong>
                             <span data-i18n="module.first.p2p.description"></span>
+                        </span>
+                        <span class="folder-row__side">
+                            <span class="meta" data-i18n="module.beginner"></span>
+                            <span class="module-link" data-i18n="module.open">Open →</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="earn-modules" class="folder-panel" role="region" aria-labelledby="earn-toggle">
+            <div class="folder-panel__inner">
+                <div class="folder-list">
+                    <h4 class="folder-group" data-i18n="journey.earn.title">How to Make Your Assets Earn</h4>
+                    <a class="folder-row" href="earn-01-staking/index.html">
+                        <span class="folder-row__num">01</span>
+                        <span class="folder-row__body">
+                            <strong data-i18n="module.earn.staking.title"></strong>
+                            <span data-i18n="module.earn.staking.description"></span>
+                        </span>
+                        <span class="folder-row__side">
+                            <span class="meta" data-i18n="module.beginner"></span>
+                            <span class="module-link" data-i18n="module.open">Open →</span>
+                        </span>
+                    </a>
+                    <a class="folder-row" href="earn-02-lending/index.html">
+                        <span class="folder-row__num">02</span>
+                        <span class="folder-row__body">
+                            <strong data-i18n="module.earn.lending.title"></strong>
+                            <span data-i18n="module.earn.lending.description"></span>
+                        </span>
+                        <span class="folder-row__side">
+                            <span class="meta" data-i18n="module.beginner"></span>
+                            <span class="module-link" data-i18n="module.open">Open →</span>
+                        </span>
+                    </a>
+                    <a class="folder-row" href="earn-03-liquidity/index.html">
+                        <span class="folder-row__num">03</span>
+                        <span class="folder-row__body">
+                            <strong data-i18n="module.earn.liquidity.title"></strong>
+                            <span data-i18n="module.earn.liquidity.description"></span>
                         </span>
                         <span class="folder-row__side">
                             <span class="meta" data-i18n="module.beginner"></span>

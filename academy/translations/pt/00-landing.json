@@ -8,7 +8,7 @@
   "academyHero.tag": "A NODRA ACADEMY",
   "academyHero.title": "Aprenda Blockchain<br><span>Do Jeito</span><br>Certo.",
   "academyHero.tracksStat.subtitle": "Trilhas",
-  "academyHero.tracksStat.title": "2",
+  "academyHero.tracksStat.title": "3",
   "dashboard.assets": "○ Ativos",
   "dashboard.blockchain": "✓ Blockchain",
   "dashboard.footer": "Foundations → DeFi → Security",
@@ -85,5 +85,14 @@
   "tracks.foundations.description": "Blocos, consenso, carteiras, redes e tipos de ativos: a base sobre a qual toda outra trilha se apoia.",
   "tracks.foundations.title": "Blockchain Foundations",
   "tracks.security.count": "2 Módulos",
-  "tracks.security.description": "Modelos de ameaça, exploits comuns, e um projeto final que une todas as trilhas."
+  "tracks.security.description": "Modelos de ameaça, exploits comuns, e um projeto final que une todas as trilhas.",
+  "journey.earn.title": "Como fazer seus ativos renderem",
+  "journey.earn.description": "Introdução a staking, lending e pools de liquidez.",
+  "journey.earn.count": "3 Módulos",
+  "module.earn.staking.title": "Staking",
+  "module.earn.staking.description": "Entenda de onde vêm as recompensas de staking e o que conferir antes de delegar.",
+  "module.earn.lending.title": "Lending",
+  "module.earn.lending.description": "Veja como quem fornece ativos recebe juros e quando pode sacar de um mercado de lending.",
+  "module.earn.liquidity.title": "Pools de liquidez",
+  "module.earn.liquidity.description": "Entenda as taxas de negociação, a mudança no saldo dos tokens e a perda impermanente."
 }

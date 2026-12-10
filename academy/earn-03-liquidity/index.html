@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="earn.liquidity.meta.title">Liquidity Pools: Nodra Academy</title>
+<meta name="description" content="Understand trading fees, changing token balances and impermanent loss.">
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/academy.css">
+<link rel="stylesheet" href="../assets/css/buying-crypto.css">
+<link rel="stylesheet" href="../assets/css/earn-track.css">
+</head>
+<body>
+
+<nav class="navbar">
+
+    <a href="../index.html" class="logo">
+        <div class="logo-icon"></div>
+        <span class="logo-text">Nodra</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="../index.html#earn" data-i18n="academyNav.modules">Modules</a>
+        <a href="../index.html#paths" data-i18n="academyNav.learningPaths">Learning Paths</a>
+        <a href="#glossary" data-i18n="academyNav.glossary">Glossary</a>
+        <a href="https://github.com/NodraHQ/Nodra" target="_blank" data-i18n="academyNav.github">GitHub</a>
+
+        <div id="nav-auth"></div>
+
+        <div class="language-switch">
+            <button id="lang-en">EN</button>
+            <button id="lang-pt">PT</button>
+        </div>
+
+    </div>
+
+    <div class="reading-progress" aria-hidden="true">
+        <div class="reading-progress__bar" id="readingProgressBar"></div>
+    </div>
+
+</nav>
+
+<main>
+
+    <section class="hero" id="top">
+        <div class="container">
+            <div class="hero-grid">
+
+                <div class="hero-content reveal">
+
+                    <span class="tag" data-i18n="earn.liquidity.hero.tag">How to Make Your Assets Earn · 03</span>
+
+                    <h1 class="hero-title" data-i18n="earn.liquidity.hero.title">Liquidity Pools</h1>
+
+                    <p class="hero-description" data-i18n="earn.liquidity.hero.description">Understand trading fees, changing token balances and impermanent loss.</p>
+
+                    <div class="hero-actions">
+                        <a href="#introduction" class="btn btn-primary" data-i18n="earn.liquidity.hero.cta">Start reading →</a>
+                        <a href="../index.html#earn" class="btn btn-secondary" data-i18n="earn.liquidity.hero.back">← Learning path</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-card"><strong data-i18n="earn.liquidity.hero.stat1.value">Beginner</strong><span data-i18n="earn.liquidity.hero.stat1.label">Difficulty</span></div>
+                        <div class="stat-card"><strong data-i18n="earn.liquidity.hero.stat2.value">15 min</strong><span data-i18n="earn.liquidity.hero.stat2.label">Duration</span></div>
+                        <div class="stat-card"><strong data-i18n="earn.liquidity.hero.stat3.value">Reading + quiz</strong><span data-i18n="earn.liquidity.hero.stat3.label">Format</span></div>
+                        <div class="stat-card"><strong data-i18n="earn.liquidity.hero.stat4.value">7</strong><span data-i18n="earn.liquidity.hero.stat4.label">Sections</span></div>
+                    </div>
+
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="hero-dashboard glow">
+                        <div class="dashboard-header">
+                            <span class="dashboard-dot"></span>
+                            <span class="dashboard-dot"></span>
+                            <span class="dashboard-dot"></span>
+                        </div>
+                        <div class="dashboard-content">
+                            <div class="buy-mock">
+                                <div class="buy-mock__row"><span class="buy-mock__label" data-i18n="earn.liquidity.visual.l1">Deposit</span><span class="buy-mock__value" data-i18n="earn.liquidity.visual.v1">Provide assets to a pool</span></div>
+                                <div class="buy-mock__row"><span class="buy-mock__label" data-i18n="earn.liquidity.visual.l2">Earn</span><span class="buy-mock__value" data-i18n="earn.liquidity.visual.v2">Track trading fees</span></div>
+                                <div class="buy-mock__row"><span class="buy-mock__label" data-i18n="earn.liquidity.visual.l3">Compare</span><span class="buy-mock__value" data-i18n="earn.liquidity.visual.v3">Check against holding</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="container lesson-layout">
+
+        <aside class="lesson-sidebar" id="sidebar">
+            <nav class="toc" aria-label="Table of contents">
+                <span class="tag" data-i18n="earn.liquidity.toc.title">Contents</span>
+                <div class="toc__list-wrap" id="tocListWrap">
+                    <span class="toc__indicator" id="tocIndicator" aria-hidden="true"></span>
+                    <ol class="toc__list" id="tocList">
+                        <li><a href="#introduction" data-i18n="earn.liquidity.toc.introduction">Introduction</a></li>
+                        <li><a href="#example" data-i18n="earn.liquidity.toc.example">Worked example</a></li>
+                        <li><a href="#risks" data-i18n="earn.liquidity.toc.risks">Before you start</a></li>
+                        <li><a href="#walkthrough" data-i18n="earn.liquidity.toc.walkthrough">Step by step</a></li>
+                        <li><a href="#summary" data-i18n="earn.liquidity.toc.summary">Summary</a></li>
+                        <li><a href="#glossary" data-i18n="earn.liquidity.toc.glossary">Glossary</a></li>
+                        <li><a href="#quiz" data-i18n="earn.liquidity.toc.quiz">Quiz</a></li>
+                    </ol>
+                </div>
+            </nav>
+        </aside>
+
+        <article class="lesson-content">
+
+            <section class="section lesson-section reveal" id="introduction">
+                <span class="tag" data-i18n="earn.liquidity.introduction.eyebrow">01. Introduction</span>
+                <h2 class="section-title" data-i18n="earn.liquidity.introduction.title">Introduction</h2>
+                <p class="section-description" data-i18n="earn.liquidity.introduction.body">A liquidity pool lets traders swap tokens against reserves held by a smart contract. As a liquidity provider, you deposit assets into the pool. Eligible positions receive a share of trading fees under the pool's rules. Each swap changes the reserves, so the amounts you withdraw can differ from the amounts you deposited.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="example">
+                <span class="tag" data-i18n="earn.liquidity.example.eyebrow">02. Worked example</span>
+                <h2 class="section-title" data-i18n="earn.liquidity.example.title">Worked example</h2>
+                <p class="section-description" data-i18n="earn.liquidity.example.body">Imagine providing 1 ETH and 2,000 USDC, with ETH priced at 2,000 USDC, in a simple 50/50 constant-product pool. If ETH rises to 4,000 USDC and trades bring the pool price into line, your share would hold about 0.7071 ETH and 2,828.43 USDC before fees. That is worth about 5,656.85 USDC, compared with 6,000 USDC by holding the original amounts. The difference is about 343.15 USDC, or 5.72% of the holding value. Your position rose from its initial value, while still returning less than holding.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="risks">
+                <span class="tag" data-i18n="earn.liquidity.risks.eyebrow">03. Before you start</span>
+                <h2 class="section-title" data-i18n="earn.liquidity.risks.title">Before you start</h2>
+                <p class="section-description" data-i18n="earn.liquidity.risks.p1">Impermanent loss measures the gap relative to holding due to changes in the price ratio. It can shrink if prices converge again. When you withdraw, you take the assets in the pool's current proportions. Fees can offset some of the gap, and they vary with trading volume and your share.</p>
+                <p class="section-description" data-i18n="earn.liquidity.risks.p2">Concentrated liquidity adds a price range. A position outside its range typically stops earning trading fees and can end up entirely in one of the two assets. Check contract risk, the assets' quality and the network cost of opening and closing the position.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="walkthrough">
+                <span class="tag" data-i18n="earn.liquidity.walkthrough.eyebrow">04. Step by step</span>
+                <h2 class="section-title" data-i18n="earn.liquidity.walkthrough.title">Step by step</h2>
+                <p class="section-description" data-i18n="earn.liquidity.walkthrough.intro">Use this walkthrough to recognize the key information on each screen. Button names and fees vary by platform and network.</p>
+                <h3 class="section-description step-title" data-i18n="earn.liquidity.step.1.title">1. Choose and inspect a pool</h3>
+                <p class="section-description" data-i18n="earn.liquidity.step.1.body">On the official interface, check the network, both token addresses and the fee tier. Identify whether the position uses a price range.</p>
+                <figure class="card step-figure" data-screenshot="liquidity-01">
+                    <!-- Replace this placeholder with an actual screenshot using the step-shot class. -->
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.liquidity.step.1.placeholder">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.liquidity.step.1.caption">Pool details with pair, fee tier and pool type.</figcaption>
+                </figure>
+                <h3 class="section-description step-title" data-i18n="earn.liquidity.step.2.title">2. Review the liquidity deposit</h3>
+                <p class="section-description" data-i18n="earn.liquidity.step.2.body">Enter the amounts. For concentrated liquidity, review the price range and how it changes the required amounts. Check approvals, minimum amounts and network fees before confirming.</p>
+                <figure class="card step-figure" data-screenshot="liquidity-02">
+                    <!-- Replace this placeholder with an actual screenshot using the step-shot class. -->
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.liquidity.step.2.placeholder">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.liquidity.step.2.caption">Add liquidity preview with amounts and, where applicable, the price range.</figcaption>
+                </figure>
+                <h3 class="section-description step-title" data-i18n="earn.liquidity.step.3.title">3. Track the position and preview removal</h3>
+                <p class="section-description" data-i18n="earn.liquidity.step.3.body">Find the position and any fees the interface reports. If it has a price range, check whether it is active. Preview removing liquidity to see the current token amounts and estimated costs.</p>
+                <figure class="card step-figure" data-screenshot="liquidity-03">
+                    <!-- Replace this placeholder with an actual screenshot using the step-shot class. -->
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.liquidity.step.3.placeholder">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.liquidity.step.3.caption">Open position and removal preview showing token amounts and fees.</figcaption>
+                </figure>
+            </section>
+
+            <section class="section lesson-section reveal" id="summary">
+                <span class="tag" data-i18n="earn.liquidity.summary.eyebrow">05. Summary</span>
+                <h2 class="section-title" data-i18n="earn.liquidity.summary.title">Summary</h2>
+                <p class="section-description" data-i18n="earn.liquidity.summary.body">Pool returns depend on fees and on how your token balances change. Compare the result with holding the same assets and check the price range before depositing.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="glossary">
+                <span class="tag" data-i18n="earn.liquidity.glossary.eyebrow">06. Glossary</span>
+                <h2 class="section-title" data-i18n="earn.liquidity.glossary.title">Glossary</h2>
+                <dl class="glossary-list">
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.liquidity.glossary.1.term">Liquidity provider</dt>
+                <dd data-i18n="earn.liquidity.glossary.1.definition">Someone who deposits assets into a trading pool.</dd>
+                </div>
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.liquidity.glossary.2.term">Fee tier</dt>
+                <dd data-i18n="earn.liquidity.glossary.2.definition">The swap fee charged by a particular pool.</dd>
+                </div>
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.liquidity.glossary.3.term">Impermanent loss</dt>
+                <dd data-i18n="earn.liquidity.glossary.3.definition">Difference in value versus holding the original assets due to a change in their relative price.</dd>
+                </div>
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.liquidity.glossary.4.term">Concentrated liquidity</dt>
+                <dd data-i18n="earn.liquidity.glossary.4.definition">Liquidity assigned to a selected price range.</dd>
+                </div>
+                </dl>
+            </section>
+
+            <section class="section lesson-section reveal" id="quiz">
+                <span class="tag" data-i18n="earn.liquidity.quiz.eyebrow">07. Quiz</span>
+                <h2 class="section-title" data-i18n="earn.liquidity.quiz.title">Quiz</h2>
+                <p class="section-description" data-i18n="earn.liquidity.quiz.intro">Check what you learned with three practice questions.</p>
+                <div class="quiz-list" id="quizList">
+                <div class="card quiz-item" data-quiz-item>
+                <h3 class="quiz-item__question" id="liquidity-q1" data-i18n="earn.liquidity.quiz.q1">1. Where do a pool position's trading fees come from?</h3>
+                <div class="quiz-item__options" role="group" aria-labelledby="liquidity-q1">
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.liquidity.quiz.q1.option1">A. Interest paid by borrowers</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.liquidity.quiz.q1.option2">B. Rewards that validators receive</button>
+                <button type="button" class="quiz-option" data-correct="true" data-i18n="earn.liquidity.quiz.q1.option3">C. Token swaps executed through the pool</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.liquidity.quiz.q1.option4">D. A guaranteed protocol subsidy</button>
+                </div>
+                <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.liquidity.quiz.correct">Correct.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.liquidity.quiz.q1.incorrect">Review <a href="#introduction">Introduction</a>.</p>
+                </div>
+                <div class="card quiz-item" data-quiz-item>
+                <h3 class="quiz-item__question" id="liquidity-q2" data-i18n="earn.liquidity.quiz.q2">2. What comparison defines impermanent loss?</h3>
+                <div class="quiz-item__options" role="group" aria-labelledby="liquidity-q2">
+                <button type="button" class="quiz-option" data-correct="true" data-i18n="earn.liquidity.quiz.q2.option1">A. The current value versus holding the original amounts</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.liquidity.quiz.q2.option2">B. The swap fee versus the network fee</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.liquidity.quiz.q2.option3">C. The start price of ETH versus today's price</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.liquidity.quiz.q2.option4">D. The value of one token versus a dollar</button>
+                </div>
+                <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.liquidity.quiz.correct">Correct.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.liquidity.quiz.q2.incorrect">Review <a href="#example">Worked example</a>.</p>
+                </div>
+                <div class="card quiz-item" data-quiz-item>
+                <h3 class="quiz-item__question" id="liquidity-q3" data-i18n="earn.liquidity.quiz.q3">3. What typically happens when a concentrated position goes out of range?</h3>
+                <div class="quiz-item__options" role="group" aria-labelledby="liquidity-q3">
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.liquidity.quiz.q3.option1">A. It starts earning a higher fee automatically</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.liquidity.quiz.q3.option2">B. It always retains equal amounts of each token</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.liquidity.quiz.q3.option3">C. It automatically shifts its selected price range</button>
+                <button type="button" class="quiz-option" data-correct="true" data-i18n="earn.liquidity.quiz.q3.option4">D. It stops earning swap fees while out of range</button>
+                </div>
+                <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.liquidity.quiz.correct">Correct.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.liquidity.quiz.q3.incorrect">Review <a href="#risks">Before you start</a>.</p>
+                </div>
+                <div class="card quiz-summary" id="quizSummary" hidden>
+                <p class="quiz-summary__text">
+                <span data-i18n="earn.liquidity.quiz.summaryPrefix">You got</span>
+                <strong class="quiz-summary__score" id="quizScore">0</strong>
+                <span data-i18n="earn.liquidity.quiz.summaryMiddle">out of</span>
+                <strong class="quiz-summary__score" id="quizTotal">3</strong>
+                <span data-i18n="earn.liquidity.quiz.summarySuffix">questions right.</span>
+                </p>
+                <button type="button" class="btn btn-secondary" id="quizResetBtn" data-i18n="earn.liquidity.quiz.reset">Try again</button>
+                </div>
+                </div>
+            </section>
+
+            <nav class="lesson-pagination" aria-label="Lesson pagination">
+                <a href="../index.html#earn" class="btn btn-secondary" data-i18n="earn.liquidity.pagination.back">← Learning path</a>
+            </nav>
+        </article>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <h3 data-i18n="footer.title">Nodra</h3>
+                <span data-i18n="footer.subtitle">Knowledge before Capital.</span>
+            </div>
+
+            <div class="footer-links">
+                <a href="../index.html#earn" data-i18n="academyNav.modules">Modules</a>
+                <a href="../index.html#paths" data-i18n="academyNav.learningPaths">Learning Paths</a>
+                <a href="#glossary" data-i18n="academyNav.glossary">Glossary</a>
+                <a href="https://github.com/NodraHQ/Nodra" target="_blank" data-i18n="academyNav.github">GitHub</a>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
+<script defer src="../assets/js/supabase-client.js"></script>
+<script defer src="../assets/js/navAuth.js" data-account-url="../../account/index.html"></script>
+<script defer src="../assets/js/translations.js"></script>
+<script defer src="../assets/js/academy.js"></script>
+<script defer src="../assets/js/buying-crypto.js"></script>
+</body>
+</html>
