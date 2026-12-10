@@ -1,0 +1,69 @@
+.staking-comparison {
+    width: 100%;
+    margin-block: var(--space-6);
+    border-collapse: collapse;
+}
+
+.staking-comparison caption {
+    margin-bottom: var(--space-3);
+    text-align: left;
+}
+
+.staking-comparison th,
+.staking-comparison td {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.staking-flow-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+}
+
+.staking-flow {
+    margin: 0;
+    padding: 0 0 0 var(--space-6);
+    border-left: 1px solid var(--border);
+}
+
+.staking-flow li {
+    margin-bottom: var(--space-4);
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 12px);
+}
+
+.staking-flow li:last-child {
+    margin-bottom: 0;
+}
+
+.staking-flow span {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+    .staking-flow-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-content,
+    .hero-visual {
+        min-width: 0;
+    }
+
+    .lesson-section .section-title,
+    .buy-mock__value {
+        overflow-wrap: anywhere;
+    }
+
+    .staking-comparison {
+        table-layout: fixed;
+        overflow-wrap: anywhere;
+        font-size: var(--text-sm);
+    }
+}

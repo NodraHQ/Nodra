@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../assets/css/academy.css">
 <link rel="stylesheet" href="../assets/css/buying-crypto.css">
 <link rel="stylesheet" href="../assets/css/earn-track.css">
+<link rel="stylesheet" href="../assets/css/staking-guide.css">
 </head>
 <body>
 
@@ -101,9 +102,9 @@
                     <ol class="toc__list" id="tocList">
                         <li><a href="#introduction" data-i18n="earn.staking.toc.introduction">Introduction</a></li>
                         <li><a href="#example" data-i18n="earn.staking.toc.example">Worked example</a></li>
-                        <li><a href="#stablecoin-products" data-i18n="earn.staking.toc.stablecoin-products">When a platform calls USDC or USDT “staking”</a></li>
-                        <li><a href="#risks" data-i18n="earn.staking.toc.risks">Before you start</a></li>
-                        <li><a href="#walkthrough" data-i18n="earn.staking.toc.walkthrough">Step by step</a></li>
+                        <li><a href="#stablecoin-products" data-i18n="earn.staking.toc.stablecoin-products">Staking, Supply and Earn</a></li>
+                        <li><a href="#risks" data-i18n="earn.staking.toc.risks">How to read the terms</a></li>
+                        <li><a href="#walkthrough" data-i18n="earn.staking.toc.walkthrough">Process map and walkthrough</a></li>
                         <li><a href="#summary" data-i18n="earn.staking.toc.summary">Summary</a></li>
                         <li><a href="#glossary" data-i18n="earn.staking.toc.glossary">Glossary</a></li>
                         <li><a href="#quiz" data-i18n="earn.staking.toc.quiz">Quiz</a></li>
@@ -123,30 +124,149 @@
             <section class="section lesson-section reveal" id="example">
                 <span class="tag" data-i18n="earn.staking.example.eyebrow">02. Worked example</span>
                 <h2 class="section-title" data-i18n="earn.staking.example.title">Worked example</h2>
-                <p class="section-description" data-i18n="earn.staking.example.part1">Start with the deposit. You delegate 100 tokens. At US$10 each, your starting position is worth US$1,000.</p>
-                <p class="section-description" data-i18n="earn.staking.example.part2">Estimate the reward. Say the estimated annual reward is 5% after the validator's commission. If the rate stays the same for six months, that's half a year's reward: about 2.5 tokens. This example ignores compounding and extra network fees.</p>
-                <p class="section-description" data-i18n="earn.staking.example.part3">Add up the tokens. Now you have about 102.5 tokens. If the token still costs US$10, your position is worth US$1,025. If its price drops to US$8, those same 102.5 tokens are worth US$820.</p>
-                <p class="section-description" data-i18n="earn.staking.example.part4">Compare with holding. At US$8 per token, doing nothing would leave you with 100 tokens worth US$800. Staking added US$20 at the final price. Your position still lost US$180 compared with the starting US$1,000. In real life, also check the costs of entering, claiming and exiting.</p>
+                <p class="section-description" data-i18n="earn.staking.example.part1">Why stake? Proof-of-stake networks use staked tokens to give validators a financial reason to follow the rules. By delegating on a network that supports it, you contribute to that security, can choose which validator to back, and can earn rewards in tokens you already intend to hold.</p>
+                <p class="section-description" data-i18n="earn.staking.example.part2">Start with 100 tokens at US$10 each, for a total of US$1,000. Suppose the estimated annual reward is 5% after the validator’s commission. If the rate stays the same for six months, half a year at 5% yields about 2.5 tokens. This simple calculation leaves out reinvestment and network fees.</p>
+                <p class="section-description" data-i18n="earn.staking.example.part3">Now compare the 100 tokens you would have by simply holding with the 102.5 tokens you have after receiving the reward. The token balance stays the same in each row. Only the price changes.</p>
+                <table class="staking-comparison">
+                <caption data-i18n="earn.staking.example.table.caption">After six months, before network fees</caption>
+                <thead><tr>
+                <th scope="col" data-i18n="earn.staking.example.table.price">Token price</th>
+                <th scope="col" data-i18n="earn.staking.example.table.holding">Holding 100 tokens</th>
+                <th scope="col" data-i18n="earn.staking.example.table.staking">Staking balance of 102.5 tokens</th>
+                </tr></thead>
+                <tbody>
+                <tr>
+                <th scope="row" data-i18n="earn.staking.example.table.10.price">US$10</th>
+                <td data-i18n="earn.staking.example.table.10.holding">US$1,000</td>
+                <td data-i18n="earn.staking.example.table.10.staking">US$1,025</td>
+                </tr>
+                <tr>
+                <th scope="row" data-i18n="earn.staking.example.table.12.price">US$12</th>
+                <td data-i18n="earn.staking.example.table.12.holding">US$1,200</td>
+                <td data-i18n="earn.staking.example.table.12.staking">US$1,230</td>
+                </tr>
+                <tr>
+                <th scope="row" data-i18n="earn.staking.example.table.8.price">US$8</th>
+                <td data-i18n="earn.staking.example.table.8.holding">US$800</td>
+                <td data-i18n="earn.staking.example.table.8.staking">US$820</td>
+                </tr>
+                </tbody>
+                </table>
+                <p class="section-description" data-i18n="earn.staking.example.part4">At US$8 you earned 2.5 extra tokens, worth US$20 at that price. You have more tokens and US$20 more than if you had only held them. Your position is still worth US$180 less than the initial US$1,000. Track both outcomes, then account for any fees to delegate, claim rewards or exit.</p>
             </section>
 
             <section class="section lesson-section reveal" id="stablecoin-products">
-                <span class="tag" data-i18n="earn.staking.stablecoin-products.eyebrow">03. When a platform calls USDC or USDT “staking”</span>
-                <h2 class="section-title" data-i18n="earn.staking.stablecoin-products.title">When a platform calls USDC or USDT “staking”</h2>
-                <p class="section-description" data-i18n="earn.staking.stablecoin-products.part1">USDC and USDT are issued as stablecoins designed to track the US dollar. Depositing them into an offer labeled “staking” does not give them the same role as a blockchain's native PoS token. The platform might lend the coins, deploy them into another strategy or pay a promotion from its own budget. A lending app may call the same activity “Supply” or “Earn.” Read the product terms to find out what happens to the deposit and where the payout comes from.</p>
-                <p class="section-description" data-i18n="earn.staking.stablecoin-products.part2">For example, an offer displaying 6% per year on 1,000 USDC suggests about 5 USDC in one month if the rate stays constant, using simple interest. An offer with a promotional rate for the first month may pay less after that. Check who holds the funds, how often the rate can change, whether withdrawals can be delayed, which token pays the rewards and what happens if the stablecoin loses its peg.</p>
+                <span class="tag" data-i18n="earn.staking.stablecoin-products.eyebrow">03. Staking, Supply and Earn</span>
+                <h2 class="section-title" data-i18n="earn.staking.stablecoin-products.title">Staking, Supply and Earn</h2>
+                <p class="section-description" data-i18n="earn.staking.stablecoin-products.part1">Start with the asset and the action on the screen. A native token can be delegated to a validator. Stablecoins such as USDC and USDT track a reference price, typically the US dollar. In an offer for these assets, the yield may come from lending, another strategy or a platform promotion.</p>
+                <p class="section-description" data-i18n="earn.staking.stablecoin-products.part2">These three examples show the labels you may encounter. Look for the destination of your deposit and the source of your reward.</p>
+                <h3 class="section-description step-title" data-i18n="earn.staking.interface.staking.title">Staking</h3>
+                <p class="section-description" data-i18n="earn.staking.interface.staking.body">Solana is an example of native delegation. Look for the SOL stake account and the chosen validator. Rewards follow network rules, and the validator may deduct a commission.</p>
+                <p><a href="https://solana.com/staking" target="_blank" rel="noopener noreferrer"><span data-i18n="earn.staking.interface.staking.source">Source: Solana</span></a></p>
+                <figure class="card step-figure" data-screenshot="staking">
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.staking.interface.staking.pending">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.staking.interface.staking.caption">Solana wallet staking screen showing SOL and a validator.</figcaption>
+                </figure>
+                <h3 class="section-description step-title" data-i18n="earn.staking.interface.supply.title">Supply</h3>
+                <p class="section-description" data-i18n="earn.staking.interface.supply.body">Aave uses Supply for depositing into a lending market. Look for the asset, network and supply rate. Interest comes from borrowing activity and the rate can change.</p>
+                <p><a href="https://aave.com/help/supplying/supply-tokens" target="_blank" rel="noopener noreferrer"><span data-i18n="earn.staking.interface.supply.source">Source: Aave</span></a></p>
+                <figure class="card step-figure" data-screenshot="supply">
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.staking.interface.supply.pending">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.staking.interface.supply.caption">Aave Supply screen showing the asset, network and supply APY.</figcaption>
+                </figure>
+                <h3 class="section-description step-title" data-i18n="earn.staking.interface.earn.title">Earn</h3>
+                <p class="section-description" data-i18n="earn.staking.interface.earn.body">Bybit Easy Earn groups flexible and fixed-term products. Look for the product type, the rate details and the withdrawal rules before comparing it with a staking or lending offer.</p>
+                <p><a href="https://www.bybit.com/en/help-center/article/FAQ-Easy-Earn" target="_blank" rel="noopener noreferrer"><span data-i18n="earn.staking.interface.earn.source">Source: Bybit Easy Earn FAQ</span></a></p>
+                <figure class="card step-figure" data-screenshot="earn">
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.staking.interface.earn.pending">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.staking.interface.earn.caption">Bybit Easy Earn screen showing the selected asset, product type and APR details.</figcaption>
+                </figure>
             </section>
 
             <section class="section lesson-section reveal" id="risks">
-                <span class="tag" data-i18n="earn.staking.risks.eyebrow">04. Before you start</span>
-                <h2 class="section-title" data-i18n="earn.staking.risks.title">Before you start</h2>
-                <p class="section-description" data-i18n="earn.staking.risks.p1">Check who controls the tokens. Native delegation, staking through a custodian and liquid staking have different rules. Custodial staking adds exposure to the provider. Liquid staking can add smart-contract risk and a receipt token whose price may diverge from the underlying asset.</p>
-                <p class="section-description" data-i18n="earn.staking.risks.p2">Read how rewards, validator commission and penalties work. Some networks penalize validator misconduct through slashing. Check whether penalties affect delegators and whether exiting requires a waiting period.</p>
+                <span class="tag" data-i18n="earn.staking.risks.eyebrow">04. How to read the terms</span>
+                <h2 class="section-title" data-i18n="earn.staking.risks.title">How to read the terms</h2>
+                <p class="section-description" data-i18n="earn.staking.risks.p1">First, find out who controls the deposit. With native delegation, the protocol defines how you recover your stake. With a custodial product, the provider handles withdrawals. Liquid staking can issue a receipt token that may trade at a different price from the underlying token.</p>
+                <p class="section-description" data-i18n="earn.staking.risks.p2">Then read the rate, the amount it applies to and the dates. Below are two examples published in the Bybit Easy Earn help center. They illustrate the rules and are not current offers.</p>
+                <h3 class="section-description step-title" data-i18n="earn.staking.terms.tier.title">A rate can apply to only part of the deposit</h3>
+                <p class="section-description" data-i18n="earn.staking.terms.tier.body">In the Bybit FAQ example, the first 500 USDT are at 12% APR, the next 500 are at 0.7%, and amounts above 1,000 are at 0.28%. With a 1,000 USDT balance, the two applicable tiers would earn 60 plus 3.5 USDT over a year at unchanged rates, before fees. That is an effective annual rate of 6.35% on the whole balance. Check whether the terms apply rates by slice or to your entire balance when you cross a threshold.</p>
+                <h3 class="section-description step-title" data-i18n="earn.staking.terms.bonus.title">A bonus can end at a deadline or a cap</h3>
+                <p class="section-description" data-i18n="earn.staking.terms.bonus.body">The same FAQ illustrates a 10% base APR plus a voucher adding 50 percentage points. In that example, the bonus ends after seven days or when the voucher’s stated boost limit is reached, whichever comes first. Afterward the plan continues at its standard estimated APR. On your screen, find the activation window, the boost duration, what the limit measures and the base rate that remains.</p>
+                <p class="section-description" data-i18n="earn.staking.terms.bonus.math">To estimate a short offer, use the number of eligible days. For instance, 6% annual simple interest on 1,000 USDC for 30 days is 1,000 × 0.06 × 30 ÷ 365, or about 4.93 USDC before fees. If you see APY instead of APR, check how it assumes reinvestment and which part of the rate is variable.</p>
+                <p><a href="https://www.bybit.com/en/help-center/article/FAQ-Easy-Earn" target="_blank" rel="noopener noreferrer"><span data-i18n="earn.staking.terms.source">Source: Bybit Easy Earn FAQ</span></a></p>
+                <h3 class="section-description step-title" data-i18n="earn.staking.terms.checks.title">Other details that change what you receive</h3>
+                <p class="section-description" data-i18n="earn.staking.terms.checks.reward">Look for the minimum amount and the reward currency. A promotion might require a minimum eligible balance or pay rewards in a different token. Value any reward in the currency you intend to use and check whether claiming it costs a network fee. In native staking, check whether the quoted estimate already reflects the validator’s commission.</p>
+                <p class="section-description" data-i18n="earn.staking.terms.checks.exit">Read the withdrawal screen before depositing. In native staking, there may be an unbonding period after requesting the exit. In an Earn product, check the maturity date and whether early redemption is allowed, changes the reward or delays when you can use the balance. Also check whether the product renews automatically.</p>
+                <figure class="card step-figure" data-screenshot="terms-bonus">
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.staking.interface.terms-bonus.pending">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.staking.interface.terms-bonus.caption">Rate details showing APR tiers or base rate, voucher expiry and the cap.</figcaption>
+                </figure>
             </section>
 
             <section class="section lesson-section reveal" id="walkthrough">
-                <span class="tag" data-i18n="earn.staking.walkthrough.eyebrow">05. Step by step</span>
-                <h2 class="section-title" data-i18n="earn.staking.walkthrough.title">Step by step</h2>
-                <p class="section-description" data-i18n="earn.staking.walkthrough.intro">Use this walkthrough to recognize the key information on each screen. Button names and fees vary by platform and network.</p>
+                <span class="tag" data-i18n="earn.staking.walkthrough.eyebrow">05. Process map and walkthrough</span>
+                <h2 class="section-title" data-i18n="earn.staking.walkthrough.title">Process map and walkthrough</h2>
+                <p class="section-description" data-i18n="earn.staking.walkthrough.intro">Start with the path that matches the product. The map shows what happens from choosing a position to having spendable tokens again. The screens below show what to look for along the way.</p>
+                <div class="staking-flow-grid">
+                    <div>
+                        <h3 class="section-description step-title" data-i18n="earn.staking.map.native.title">Native staking</h3>
+                        <ol class="staking-flow">
+                            <li>
+                                <strong data-i18n="earn.staking.map.native.1.title">Choose the network</strong>
+                                <span data-i18n="earn.staking.map.native.1.detail">Check the native token, compatible wallet and network fee balance.</span>
+                            </li>
+                            <li>
+                                <strong data-i18n="earn.staking.map.native.2.title">Choose a validator</strong>
+                                <span data-i18n="earn.staking.map.native.2.detail">Compare commission, operating history and any penalty rules that affect delegators.</span>
+                            </li>
+                            <li>
+                                <strong data-i18n="earn.staking.map.native.3.title">Review and delegate</strong>
+                                <span data-i18n="earn.staking.map.native.3.detail">Check the validator, amount and transaction fee in the wallet preview.</span>
+                            </li>
+                            <li>
+                                <strong data-i18n="earn.staking.map.native.4.title">Track the position</strong>
+                                <span data-i18n="earn.staking.map.native.4.detail">Find the activation status, token balance and how rewards are credited.</span>
+                            </li>
+                            <li>
+                                <strong data-i18n="earn.staking.map.native.5.title">Request exit</strong>
+                                <span data-i18n="earn.staking.map.native.5.detail">Check the unstaking date and whether a separate withdrawal is needed after the wait.</span>
+                            </li>
+                            <li>
+                                <strong data-i18n="earn.staking.map.native.6.title">Confirm spendable balance</strong>
+                                <span data-i18n="earn.staking.map.native.6.detail">Check the wallet’s available balance after any unlock and withdrawal steps.</span>
+                            </li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h3 class="section-description step-title" data-i18n="earn.staking.map.stable.title">Stablecoin yield products</h3>
+                        <ol class="staking-flow">
+                            <li>
+                                <strong data-i18n="earn.staking.map.stable.1.title">Choose an offer</strong>
+                                <span data-i18n="earn.staking.map.stable.1.detail">Identify the asset, product type and currency used to pay rewards.</span>
+                            </li>
+                            <li>
+                                <strong data-i18n="earn.staking.map.stable.2.title">Trace the yield</strong>
+                                <span data-i18n="earn.staking.map.stable.2.detail">Find out who controls the deposit and how the product earns or funds rewards.</span>
+                            </li>
+                            <li>
+                                <strong data-i18n="earn.staking.map.stable.3.title">Review the deposit</strong>
+                                <span data-i18n="earn.staking.map.stable.3.detail">Check which part of your balance qualifies for each rate and how long any bonus lasts.</span>
+                            </li>
+                            <li>
+                                <strong data-i18n="earn.staking.map.stable.4.title">Track the rate and rewards</strong>
+                                <span data-i18n="earn.staking.map.stable.4.detail">Separate actual rewards credited from the advertised annualized estimate.</span>
+                            </li>
+                            <li>
+                                <strong data-i18n="earn.staking.map.stable.5.title">Request redemption</strong>
+                                <span data-i18n="earn.staking.map.stable.5.detail">Check settlement time, maturity and what early redemption changes.</span>
+                            </li>
+                            <li>
+                                <strong data-i18n="earn.staking.map.stable.6.title">Confirm spendable balance</strong>
+                                <span data-i18n="earn.staking.map.stable.6.detail">Verify that the balance is available to withdraw or use.</span>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
                 <h3 class="section-description step-title" data-i18n="earn.staking.step.1.title">1. Choose a validator</h3>
                 <p class="section-description" data-i18n="earn.staking.step.1.body">Open the official staking interface for the chosen network. Compare validator commission, reliability and the network's penalty rules.</p>
                 <figure class="card step-figure" data-screenshot="staking-01">
@@ -162,14 +282,14 @@
                     <figcaption class="step-figure__cap" data-i18n="earn.staking.step.2.caption">Delegation preview with validator, amount and network fee.</figcaption>
                 </figure>
                 <h3 class="section-description step-title" data-i18n="earn.staking.step.3.title">3. Find the position and check the exit</h3>
-                <p class="section-description" data-i18n="earn.staking.step.3.body">Find the active position and its rewards. Open the unstaking preview to see when the tokens become available. Network rules determine whether rewards accrue during that period.</p>
+                <p class="section-description" data-i18n="earn.staking.step.3.body">Find the active position and check the rewards credited so far. Open the unstaking preview to see when you can withdraw. Confirm whether rewards accrue during the wait, and whether you must request a separate withdrawal once the tokens unlock.</p>
                 <figure class="card step-figure" data-screenshot="staking-03">
                     <!-- Replace this placeholder with an actual screenshot using the step-shot class. -->
                     <div class="earn-screenshot-placeholder" data-i18n="earn.staking.step.3.placeholder">Screenshot pending</div>
                     <figcaption class="step-figure__cap" data-i18n="earn.staking.step.3.caption">Active position and unstaking preview showing the estimated wait or release date.</figcaption>
                 </figure>
                 <h3 class="section-description step-title" data-i18n="earn.staking.step.4.title">4. Read a stablecoin yield offer</h3>
-                <p class="section-description" data-i18n="earn.staking.step.4.body">Open a USDC or USDT offer and look for the source of its yield, withdrawal terms and any promotional conditions. Compare what the product actually does with the native delegation above.</p>
+                <p class="section-description" data-i18n="earn.staking.step.4.body">Open a USDC or USDT offer. Find the base APR, the tiers or bonus conditions and the withdrawal rules. On the deposit preview, compare the amount you enter with the amount eligible for the rate. On the redemption preview, find when the balance will become available.</p>
                 <figure class="card step-figure" data-screenshot="staking-04">
                     <!-- Replace this placeholder with an actual screenshot using the step-shot class. -->
                     <div class="earn-screenshot-placeholder" data-i18n="earn.staking.step.4.placeholder">Screenshot pending</div>
@@ -213,7 +333,7 @@
             <section class="section lesson-section reveal" id="quiz">
                 <span class="tag" data-i18n="earn.staking.quiz.eyebrow">08. Quiz</span>
                 <h2 class="section-title" data-i18n="earn.staking.quiz.title">Quiz</h2>
-                <p class="section-description" data-i18n="earn.staking.quiz.intro">Check what you learned with five practice questions.</p>
+                <p class="section-description" data-i18n="earn.staking.quiz.intro">Check what you learned with six practice questions.</p>
                 <div class="quiz-list" id="quizList">
                 <div class="card quiz-item" data-quiz-item>
                 <h3 class="quiz-item__question" id="staking-q1" data-i18n="earn.staking.quiz.q1">1. What produces staking rewards?</h3>
@@ -246,7 +366,7 @@
                 <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q3.option4">D. The price spread on another exchange</button>
                 </div>
                 <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.staking.quiz.correct">Correct.</p>
-                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.staking.quiz.q3.incorrect">Review <a href="#walkthrough">Step by step</a>.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.staking.quiz.q3.incorrect">Review <a href="#walkthrough">Process map and walkthrough</a>.</p>
                 </div>
                 <div class="card quiz-item" data-quiz-item>
                 <h3 class="quiz-item__question" id="staking-q4" data-i18n="earn.staking.quiz.q4">4. If 102.5 tokens are worth US$820 after you started with US$1,000, what happened?</h3>
@@ -268,14 +388,25 @@
                 <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q5.option4">D. Whether the button says Stake</button>
                 </div>
                 <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.staking.quiz.correct">Correct.</p>
-                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.staking.quiz.q5.incorrect">Review <a href="#stablecoin-products">When a platform calls USDC or USDT “staking”</a>.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.staking.quiz.q5.incorrect">Review <a href="#stablecoin-products">Staking, Supply and Earn</a>.</p>
+                </div>
+                <div class="card quiz-item" data-quiz-item>
+                <h3 class="quiz-item__question" id="staking-q6" data-i18n="earn.staking.quiz.q6">6. In the tiered APR example, which rates apply to a 1,000 USDT balance?</h3>
+                    <div class="quiz-item__options" role="group" aria-labelledby="staking-q6">
+                        <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q6.option1">A. The full 1,000 USDT earns 12%</button>
+                        <button type="button" class="quiz-option" data-correct="true" data-i18n="earn.staking.quiz.q6.option2">B. The first 500 earns 12% and the second 500 earns 0.7%</button>
+                        <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q6.option3">C. The full balance drops to 0.28% as soon as you deposit 1,000 USDT</button>
+                        <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q6.option4">D. The 12% and 0.7% apply to the same tokens at once</button>
+                    </div>
+                    <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.staking.quiz.correct">Correct.</p>
+                    <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.staking.quiz.q6.incorrect">Review <a href="#risks">How to read the terms</a>.</p>
                 </div>
                 <div class="card quiz-summary" id="quizSummary" hidden>
                 <p class="quiz-summary__text">
                 <span data-i18n="earn.staking.quiz.summaryPrefix">You got</span>
                 <strong class="quiz-summary__score" id="quizScore">0</strong>
                 <span data-i18n="earn.staking.quiz.summaryMiddle">out of</span>
-                <strong class="quiz-summary__score" id="quizTotal">5</strong>
+                <strong class="quiz-summary__score" id="quizTotal">6</strong>
                 <span data-i18n="earn.staking.quiz.summarySuffix">questions right.</span>
                 </p>
                 <button type="button" class="btn btn-secondary" id="quizResetBtn" data-i18n="earn.staking.quiz.reset">Try again</button>
