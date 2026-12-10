@@ -67,3 +67,22 @@
         font-size: var(--text-sm);
     }
 }
+
+.step-figure .step-shot + .step-shot {
+    margin-top: var(--space-4);
+}
+
+.step-figure__cap a {
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-stats .stat-card {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}

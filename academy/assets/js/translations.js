@@ -86,6 +86,11 @@ class Translator {
 
         });
 
+        document.querySelectorAll("[data-i18n-alt]").forEach(image => {
+            const translation = this.translations[image.dataset.i18nAlt];
+            if (translation) image.alt = translation;
+        });
+
     }
 
     bindButtons() {

@@ -72,7 +72,7 @@ Keep Academy content and static assets inside `academy/`. Shared account links r
 
 - **Crypto A to Z** has ten modules, from Blockchain through Final Project. It includes Stablecoins and Security. Signed-in users earn one in-app badge per completed quiz. Final Project is the tenth badge.
 - **Your First Cryptos** has three modules on buying, wallets and P2P. Each has a quiz. This track has no module badge grants.
-- **How to Make Your Assets Earn** covers native staking and stablecoin yield products, lending with borrowing, hedging and looping examples, and liquidity pools with impermanent loss, pool weights, price ranges and bins. Each module includes a worked example, a walkthrough and a practice quiz with at least five questions. The Staking guide includes a reward comparison table, documented examples of tiered and promotional APR, and process maps for native staking and stablecoin yield products.
+- **How to Make Your Assets Earn** covers native staking and stablecoin yield products, lending with borrowing, hedging and looping examples, and liquidity pools with impermanent loss, pool weights, price ranges and bins. Each module includes a worked example, a walkthrough and a practice quiz with at least five questions. The Staking guide includes a reward comparison table, documented examples of tiered and promotional APR, and process maps for native staking and stablecoin yield products. It also includes credited screenshots with localized captions and keyboard-accessible zoom.
 
 Each module is an independent page.
 
