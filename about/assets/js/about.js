@@ -1,12 +1,6 @@
 // ======================================
 // NODRA ABOUT — about.js
-// Page-specific behavior for /about/.
-//
-// Rebuilt for the docs-style page (sidebar + content panels,
-// borrowed from NDQuest's landing structure). The old reveal-on-
-// scroll observer and roadmap-accordion code are gone along with the
-// HTML they targeted - this page has neither .reveal nor
-// [data-roadmap-toggle] elements anymore.
+// Documentation sidebar and navigation.
 // ======================================
 
 // ===============================
@@ -26,7 +20,7 @@ window.addEventListener("scroll", () => {
 // ===============================
 // DOCS SIDEBAR — clica num item, mostra o painel dele, esconde os
 // outros. Mesmo padrão de aba que a landing do NDQuest já usa.
-// "NDQuest" é um item pai que expande pra mostrar os 5 jogos como
+// "NDQuest" é um item pai que expande pra mostrar jogos e torneios como
 // subitens, em vez de aparecer solto na lista principal.
 // ===============================
 

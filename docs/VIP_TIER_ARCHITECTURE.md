@@ -110,7 +110,7 @@ async function getRoomPlayerCap(hostId) {
 
 The cap is based on the HOST's tier, not the joining player's. A reconnecting
 player (already has a row in that room) is never blocked by this check — only
-genuinely new joins are. See "Enforcement gap" in Open Items — this check can be
+genuinely new joins are. See "Enforcement" — this check can be
 bypassed by calling the Supabase API directly instead of using the site.
 
 ---
@@ -217,9 +217,9 @@ all other tickets regardless of creation time. Purely a display-order change in
 
 ---
 
-# Enforcement and open items
+# Enforcement and account management
 
 - The four live-room games apply their player caps, monthly room caps, active-room checks and platform connection limits in the client. Badge, theme and saved-pack creation quotas are checked by their Edge Functions.
 - Tournament has separate rules. `tournament-create` checks the Free limits of 32 participants and 10 creations per rolling 30 days. Its spectator cap uses Presence on the client. See [Tournament](TOURNAMENT_ARCHITECTURE.md).
 - Roulette's import-from-room mode still creates guest entries for imported players. See [Match history](MATCH_HISTORY_ARCHITECTURE.md).
-- Users can change tier by paying for another tier through the existing checkout. Prorating and mid-cycle credit are still open. Admins can select a tier on the Users tab and on generated VIP codes.
+- Users can change tier by paying for another tier through the existing checkout. Admins can select a tier on the Users tab and on generated VIP codes.

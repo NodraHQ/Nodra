@@ -37,7 +37,7 @@
     letter-spacing:.16em;
     text-transform:uppercase;
     color:var(--home-accent);
-    margin-bottom:32px;
+    margin:0 0 32px;
 }
 
 /* ==========================================================================
@@ -102,22 +102,13 @@
 }
 
 .feature-card{
-    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
     background:var(--home-surface);
     border:1px solid var(--home-border);
     border-radius:20px;
     padding:32px;
-}
-
-.feature-card__stat{
-    display:inline-block;
-    font-family:var(--home-heading-font);
-    font-weight:700;
-    font-size:15px;
-    letter-spacing:.04em;
-    text-transform:uppercase;
-    color:var(--home-accent);
-    margin-bottom:16px;
 }
 
 .feature-card h3{
@@ -129,20 +120,20 @@
     margin:0 0 12px;
 }
 
-.feature-card h4{
-    font-family:var(--home-heading-font);
-    font-weight:700;
-    font-size:18px;
-    text-transform:uppercase;
-    color:var(--home-ink);
-    margin:0 0 8px;
-}
-
 .feature-card p{
     font-size:16px;
     line-height:1.6;
     color:var(--home-graphite);
     margin:0 0 24px;
+}
+
+.feature-card .ghost-btn{
+    margin-top:auto;
+}
+
+.home-about{
+    padding:0 0 64px;
+    text-align:center;
 }
 
 .ghost-btn{
@@ -158,108 +149,6 @@
 .ghost-btn:hover{
     border-color:var(--home-accent);
     color:var(--home-accent);
-}
-
-/* ==========================================================================
-   WHY
-   ========================================================================== */
-
-.why{
-    padding:64px 0;
-    text-align:center;
-}
-
-.why .section-tag{
-    margin-bottom:32px;
-}
-
-.why-content{
-    max-width:640px;
-    margin:0 auto;
-}
-
-.why-title{
-    font-family:var(--home-heading-font);
-    font-weight:700;
-    font-size:clamp(1.75rem,3.5vw,2.25rem);
-    letter-spacing:-.01em;
-    line-height:1.3;
-    text-transform:uppercase;
-    color:var(--home-ink);
-    margin:0 0 24px;
-}
-
-.why-content p{
-    color:var(--home-graphite);
-    font-size:18px;
-    line-height:1.6;
-    margin:0 0 20px;
-}
-
-/* ==========================================================================
-   CTA BLOCK
-   ========================================================================== */
-
-.cta-block{
-    padding:64px 0 96px;
-    text-align:center;
-}
-
-.cta-content{
-    max-width:520px;
-    margin:0 auto;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-}
-
-.avatar-tile{
-    width:48px;
-    height:48px;
-    border-radius:12px;
-    background:var(--home-surface);
-    border:1px solid var(--home-border);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-family:var(--home-heading-font);
-    font-weight:700;
-    font-size:20px;
-    color:var(--home-ink);
-    margin-bottom:24px;
-}
-
-.cta-content h2{
-    font-family:var(--home-heading-font);
-    font-weight:700;
-    font-size:clamp(2rem,4vw,2.75rem);
-    letter-spacing:-.01em;
-    text-transform:uppercase;
-    color:var(--home-ink);
-    margin:0 0 16px;
-}
-
-.cta-content p{
-    color:var(--home-graphite);
-    font-size:18px;
-    line-height:1.6;
-    margin:0 0 32px;
-}
-
-.sunshine-btn{
-    display:inline-block;
-    background:linear-gradient(160deg,#78BEFF,var(--home-accent));
-    color:#06080D;
-    font-family:var(--home-font);
-    font-weight:700;
-    font-size:16px;
-    padding:16px 32px;
-    border-radius:999px;
-    border:none;
-}
-
-.sunshine-btn:hover{
-    transform:translateY(-2px);
 }
 
 /* ==========================================================================
@@ -319,8 +208,7 @@
 /* ==========================================================================
    LIGHT THEME — opt-in via [data-theme="light"] on <html>, toggled
    by the button above. Warm cream-paper canvas, ink black text,
-   hairline borders, single yellow accent rationed to the one CTA
-   button. The logo's blue square is excluded on purpose - it is
+   and hairline borders. The logo's blue square is excluded on purpose - it is
    brand, not theme, and never turns yellow.
    ========================================================================== */
 
@@ -378,17 +266,7 @@ html[data-theme="light"] .feature-card{
     border-color:#000000;
 }
 
-html[data-theme="light"] .feature-card__stat{
-    color:#7a5c00;
-}
-
 html[data-theme="light"] .feature-card h3,
-html[data-theme="light"] .feature-card h4{
-    font-family:'DM Sans','Inter',sans-serif;
-    font-weight:500;
-    text-transform:none;
-    color:#000000;
-}
 
 html[data-theme="light"] .feature-card p{
     color:#707070;
@@ -403,44 +281,6 @@ html[data-theme="light"] .ghost-btn{
 html[data-theme="light"] .ghost-btn:hover{
     background:#000000;
     color:#f8f5ed;
-}
-
-html[data-theme="light"] .why-title{
-    font-family:'DM Sans','Inter',sans-serif;
-    font-weight:500;
-    text-transform:none;
-    letter-spacing:-.016em;
-    color:#000000;
-}
-
-html[data-theme="light"] .why-content p{
-    color:#707070;
-}
-
-html[data-theme="light"] .avatar-tile{
-    background:#f8f5ed;
-    border-color:#000000;
-    color:#000000;
-    font-family:'DM Sans','Inter',sans-serif;
-}
-
-html[data-theme="light"] .cta-content h2{
-    font-family:'DM Sans','Inter',sans-serif;
-    font-weight:500;
-    text-transform:none;
-    letter-spacing:-.016em;
-    color:#000000;
-}
-
-html[data-theme="light"] .cta-content p{
-    color:#707070;
-}
-
-html[data-theme="light"] .sunshine-btn{
-    background:#ffda6e;
-    color:#000000;
-    font-family:'DM Sans','Inter',sans-serif;
-    border:1px solid #000000;
 }
 
 html[data-theme="light"] .footer{

@@ -4,7 +4,7 @@ Version: 2.0
 Status: Stable
 Last Updated: July 2026
 
-This version reflects the Academy's self-contained structure (see ACADEMY_ARCHITECTURE.md, Migration Note). Academy assets and translations now live inside academy/, not at the repository root. Academy translations are split into one file per module plus a shared file, instead of one single file per language.
+This version reflects the Academy's self-contained structure. Academy assets and translations now live inside academy/, not at the repository root. Academy translations are split into one file per module plus a shared file, instead of one single file per language.
 
 ---
 

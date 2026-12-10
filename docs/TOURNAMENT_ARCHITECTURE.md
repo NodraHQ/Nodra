@@ -41,7 +41,7 @@ room hosts). What changes with a VIP account:
 | Retention | 30 days after the last update | 180 days after the last update |
 | History | listed in the account History tab (logged-in accounts) and on the tournament page, can resume open rooms | same |
 
-These numbers are proposals (constants at the top of `tournament-create`).
+These limits are defined in `tournament-create`.
 Everyone also has a sanity cap of 200 non-expired tournaments.
 
 Whoever creates it is the owner (`owner_id`); only the owner records or edits
@@ -78,7 +78,7 @@ snapshot refreshed by plain requests every 45 s or by a Refresh button, with a
 discreet notice.
 
 Known limit: Presence rank is a client-side decision, not a server-enforced
-quota. Same level of trust as the other client-side limits (see Open Items).
+quota. The viewer cap is applied on the client.
 
 # Result image
 
@@ -236,11 +236,3 @@ npx supabase functions deploy tournament-touch --project-ref <project-ref>
 ```
 
 Publish the static files through the regular site deploy. Verify creation, result entry and editing, viewer updates, and history against the target project.
-
-# Open Items
-
-- `tournament-create` checks the Free limits of 10 creations per rolling 30 days and 32 participants on the server. The viewer cap is a client-side Presence limit.
-- 30-minute closing vs long leagues (see Inactivity trade-off).
-- League draw/points rules are fixed at 3/1/0 with the tie-breakers above, no UI
-  to change them yet (the engine already reads `config.points`).
-- Saved tournaments do not yet offer "rename" or "transfer".

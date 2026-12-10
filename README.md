@@ -49,32 +49,7 @@ NDQuest also includes **Tournament**, which manages knockout brackets and points
 
 ### ℹ️ About
 
-The public-facing page explaining Nodra's vision, roadmap and what's live across both products.
-
----
-
-## Roadmap
-
-- [x] Repository created
-- [x] Academy Landing Page
-- [x] Blockchain
-- [x] Wallets
-- [x] Networks
-- [x] Digital Assets
-- [x] DeFi
-- [x] Lending
-- [x] Yield
-- [x] Stablecoins
-- [x] Security
-- [x] Final Project
-- [x] Your First Cryptos
-- [x] NDQuest (five games and Tournament)
-- [x] NDQuest white-label theming
-- [x] Accounts (email/password and Google sign-in, profiles, and match history)
-- [x] In-app badges (Crypto A to Z, VIP grants, and claim codes)
-- [ ] Cross-event progression beyond match history and earned badges
-- [ ] Automatic game achievements based on match results
-- [ ] On-chain badge minting
+The public-facing page explaining how Academy, NDQuest, badges and VIP work.
 
 ---
 

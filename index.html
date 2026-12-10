@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-i18n="home.meta.title">Nodra: Knowledge before Capital</title>
-<meta name="description" content="Nodra is an open ecosystem for learning and playing in Web3: Academy and NDQuest, both live now.">
+<title data-i18n="home.meta.title">Nodra: Knowledge before capital</title>
+<meta name="description" data-i18n="home.meta.description" content="Learn about crypto for free with Nodra Academy or run games and tournaments with NDQuest.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
@@ -30,56 +30,39 @@
 
         <div class="toggle-group">
             <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark theme">☀</button>
-            <button type="button" id="lang-toggle" class="theme-toggle" aria-label="Toggle language">EN</button>
+            <button type="button" id="lang-toggle" class="theme-toggle" aria-label="Mudar para português" lang="pt-BR">PT</button>
         </div>
 
     </div>
 
 </nav>
 
-<!-- ===================================================== -->
-<!-- HERO — centered editorial stack: numbered step badge, -->
-<!-- 64px display headline, short centered subtext. No -->
-<!-- split composition, no image beside the text - the -->
-<!-- reference keeps every hero section a centered stack. -->
-<!-- ===================================================== -->
-
+<main>
 <section class="hero" id="top">
     <div class="container">
         <div class="hero-content">
-            <h1 class="hero-title" data-i18n="hero.title">Knowledge before Capital.</h1>
-            <p class="hero-description" data-i18n="hero.description">Nodra builds products that make crypto easier to understand, use, and experience.</p>
+            <h1 class="hero-title" data-i18n="hero.title">Knowledge before capital.</h1>
+            <p class="hero-description" data-i18n="hero.description">Learn how crypto works with Academy, or bring people together with NDQuest.</p>
         </div>
     </div>
 </section>
 
-<!-- ===================================================== -->
-<!-- PRODUCTS — two-up feature cards, cream surface, 1px -->
-<!-- ink border, 24px radius, no shadow. NDQuest's card -->
-<!-- keeps a small gold tag instead of a full color-swapped -->
-<!-- panel - the reference rations color hard, so the -->
-<!-- "two products, two identities" idea now rides on a -->
-<!-- small tag instead of a full background swap. -->
-<!-- ===================================================== -->
-
 <section class="products" id="products">
     <div class="container">
 
-        <span class="section-tag" data-i18n="products.step">OUR PRODUCTS</span>
+        <h2 class="section-tag" data-i18n="products.step">Our products</h2>
 
         <div class="products-grid">
 
             <article class="feature-card">
-                <span class="feature-card__stat" data-i18n="ecosystem.academy.stat">13 modules · 2 paths</span>
                 <h3 data-i18n="ecosystem.academy.title">Academy</h3>
-                <p data-i18n="ecosystem.academy.description">Free courses on blockchain, wallets, DeFi and security. Finish a module, earn a badge for it.</p>
-                <a href="academy/index.html" class="ghost-btn" data-i18n="ecosystem.academy.cta">Explore Academy</a>
+                <p data-i18n="ecosystem.academy.description">Free learning paths on blockchain, wallets, DeFi and security, with practical lessons for your first crypto transactions.</p>
+                <a href="academy/index.html" class="ghost-btn" data-i18n="ecosystem.academy.cta">See learning paths</a>
             </article>
 
             <article class="feature-card">
-                <span class="feature-card__stat" data-i18n="ecosystem.ndquest.stat">5 games + Tournament</span>
                 <h3 data-i18n="ecosystem.ndquest.title">NDQuest</h3>
-                <p data-i18n="ecosystem.ndquest.description">Quiz, action and raffle games for events, communities and creators. Bring your own colors and logo for the room.</p>
+                <p data-i18n="ecosystem.ndquest.description">Host quizzes, action games and raffles, or run knockout tournaments and points-table leagues.</p>
                 <a href="ndquest/index.html" class="ghost-btn" data-i18n="ecosystem.ndquest.cta">Explore NDQuest</a>
             </article>
 
@@ -87,52 +70,23 @@
     </div>
 </section>
 
-<!-- ===================================================== -->
-<!-- WHY — same centered-stack rhythm as the hero, step -->
-<!-- badge included, keeps the editorial feel consistent. -->
-<!-- ===================================================== -->
-
-<section class="why">
-    <div class="container">
-        <div class="why-content">
-            <span class="section-tag" data-i18n="why.step">WHY IT MATTERS</span>
-            <h2 class="why-title" data-i18n="why.title">Crypto doesn't need to be harder. It needs better experiences.</h2>
-            <p data-i18n="why.p1">Understanding how crypto works shouldn't be a barrier to participating in it. Nodra builds products that make the ecosystem easier to understand, interact with, and experience.</p>
-            <p data-i18n="why.p2">Academy makes learning crypto more approachable. NDQuest makes interacting with it more engaging, bringing quizzes and games to events, communities, and live experiences.</p>
-        </div>
-    </div>
-</section>
-
-<!-- ===================================================== -->
-<!-- CTA BLOCK — resolves the page: avatar tile, display -->
-<!-- question, subtext, single sunshine button. Yellow is -->
-<!-- rationed to exactly this one button on the whole page. -->
-<!-- ===================================================== -->
-
-<section class="cta-block">
-    <div class="container">
-        <div class="cta-content">
-            <div class="avatar-tile" aria-hidden="true">N</div>
-            <h2 data-i18n="cta.title">Better experiences. Better adoption.</h2>
-            <p data-i18n="cta.subtitle">Nodra builds products that make crypto simpler, more intuitive and more accessible.</p>
-            <a href="about/index.html" class="sunshine-btn" data-i18n="cta.button">About Nodra</a>
-        </div>
-    </div>
-</section>
+<div class="home-about">
+    <a href="about/index.html" class="ghost-btn" data-i18n="cta.button">About Nodra</a>
+</div>
+</main>
 
 <footer class="footer">
     <div class="container">
         <div class="footer-grid">
             <div class="footer-brand">
-                <h3 data-i18n="footer.title">Nodra</h3>
-                <span data-i18n="footer.subtitle">Knowledge before Capital.</span>
+                <h3>Nodra</h3>
             </div>
             <div class="footer-links">
                 <a href="academy/index.html" data-i18n="nav.academy">Academy</a>
                 <a href="ndquest/index.html" data-i18n="nav.ndquest">NDQuest</a>
                 <a href="about/index.html" data-i18n="nav.about">About</a>
-                <a href="https://github.com/NodraHQ/Nodra" target="_blank" data-i18n="nav.github">GitHub</a>
-                <a href="https://x.com/NodraHQ" target="_blank" data-i18n="nav.x">X</a>
+                <a href="https://github.com/NodraHQ/Nodra" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
+                <a href="https://x.com/NodraHQ" target="_blank" rel="noopener noreferrer" data-i18n="nav.x">X</a>
             </div>
         </div>
     </div>

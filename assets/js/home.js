@@ -32,10 +32,8 @@ const themeToggleBtn = document.getElementById("theme-toggle");
 function applyTheme(theme) {
     if (theme === "light") {
         document.documentElement.setAttribute("data-theme", "light");
-        if (themeToggleBtn) themeToggleBtn.textContent = "☾";
     } else {
         document.documentElement.removeAttribute("data-theme");
-        if (themeToggleBtn) themeToggleBtn.textContent = "☀";
     }
 }
 
@@ -47,6 +45,7 @@ themeToggleBtn?.addEventListener("click", () => {
     const nextTheme = isLight ? "dark" : "light";
     applyTheme(nextTheme);
     localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    updateToggleLabels();
 });
 
 // ===============================
@@ -59,21 +58,38 @@ themeToggleBtn?.addEventListener("click", () => {
 
 const langToggleBtn = document.getElementById("lang-toggle");
 
-function updateLangToggleLabel() {
-    if (!langToggleBtn || !window.nodraTranslator) return;
-    // Mostra a PRÓXIMA língua, não a atual - mesmo padrão de "clique
-    // pra virar isso", como um botão de dia/noite mostra o sol
-    // quando está de noite (a ação que o clique vai fazer).
-    langToggleBtn.textContent = window.nodraTranslator.currentLanguage === "en" ? "PT" : "EN";
+const homeTranslator = window.nodraTranslator;
+
+function updateToggleLabels() {
+    const isPortuguese = homeTranslator.currentLanguage === "pt";
+    const isLight = document.documentElement.dataset.theme === "light";
+
+    langToggleBtn.textContent = isPortuguese ? "EN" : "PT";
+    langToggleBtn.lang = isPortuguese ? "en" : "pt-BR";
+    langToggleBtn.setAttribute("aria-label", isPortuguese ? "Switch to English" : "Mudar para português");
+
+    themeToggleBtn.textContent = isLight ? "☾" : "☀";
+    const themeLabel = isLight
+        ? (isPortuguese ? "Ativar tema escuro" : "Switch to dark theme")
+        : (isPortuguese ? "Ativar tema claro" : "Switch to light theme");
+    themeToggleBtn.setAttribute("aria-label", themeLabel);
 }
 
-langToggleBtn?.addEventListener("click", () => {
-    if (!window.nodraTranslator) return;
-    const nextLang = window.nodraTranslator.currentLanguage === "en" ? "pt" : "en";
-    window.nodraTranslator.changeLanguage(nextLang).then(updateLangToggleLabel);
+langToggleBtn.disabled = true;
+homeTranslator.ready.then(() => {
+    updateToggleLabels();
+    langToggleBtn.disabled = false;
 });
 
-// O tradutor carrega de forma assíncrona (busca o JSON) - espera um
-// instante antes de ler currentLanguage pela primeira vez, senão
-// pega o valor default antes do localStorage ser aplicado.
-setTimeout(updateLangToggleLabel, 300);
+langToggleBtn.addEventListener("click", async () => {
+    langToggleBtn.disabled = true;
+    try {
+        const nextLanguage = homeTranslator.currentLanguage === "en" ? "pt" : "en";
+        await homeTranslator.changeLanguage(nextLanguage);
+        updateToggleLabels();
+    } catch (error) {
+        console.error(error);
+    } finally {
+        langToggleBtn.disabled = false;
+    }
+});

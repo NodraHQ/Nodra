@@ -18,7 +18,7 @@ Any implementation that violates this document should be considered incorrect.
 
 # Project Structure
 
-NDQuest lives at the repository root, next to academy/ and about/, fully self-contained (see ACADEMY_ARCHITECTURE.md's Migration Note for why verticals don't share assets).
+NDQuest lives at the repository root, next to academy/ and about/, fully self-contained .
 
 ndquest/
   index.html          (NDQuest landing, category sidebar: Quiz / Action / Raffle / Tournament)

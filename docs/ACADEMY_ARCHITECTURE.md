@@ -6,20 +6,6 @@ Last Updated: December 2026
 
 ---
 
-# Migration Note (v1.0 to v2.0)
-
-Nodra is growing beyond the Academy. NDQuest (the games platform) and the About page already exist as independent, self-contained verticals living at the repository root next to academy/. Community, Labs and Tools remain planned as future independent verticals, following the exact same pattern.
-
-Version 1.0 of this document assumed a single shared assets/ and translations/ folder at the repository root, used by both the Academy and the Nodra home page.
-
-That model does not scale once multiple verticals exist: a single shared folder means changing one vertical (for example, swapping a logo in NDQuest) risks touching files another vertical (Academy) depends on, and a single translation file grows without bound as verticals and modules are added.
-
-Version 2.0 compartmentalizes the Academy: it becomes fully self-contained, with its own assets/ and translations/ living inside academy/ itself. The Nodra home page (the root index.html), NDQuest and the About page are likewise self-contained, each with its own assets/ and translations/ (or equivalent i18n setup) inside their own folder. Future verticals (community/, labs/, tools/) follow the exact same self-contained pattern.
-
-Nothing in this migration changes the visual identity, behavior, HTML structure, CSS rules, JavaScript rules, quiz system, glossary system or any other rule in this document. It only changes where shared Academy resources physically live, and how Academy translations are split into files.
-
----
-
 # Purpose
 
 This document defines the official architecture of the Nodra Academy.
@@ -60,9 +46,6 @@ account/
 admin/
 supabase/
 about/
-community/ (future)
-labs/ (future)
-tools/ (future)
 assets/ (home page only)
 translations/ (home page only)
 index.html (Nodra home page)

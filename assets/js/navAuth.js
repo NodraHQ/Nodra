@@ -23,7 +23,7 @@
     }
 
     function renderSignedOut(container) {
-        container.innerHTML = `<a href="${ACCOUNT_URL}" class="nav-auth-signin">${t("navAuth.signIn", "Sign in")}</a>`;
+        container.innerHTML = `<a href="${ACCOUNT_URL}" class="nav-auth-signin" data-i18n="navAuth.signIn">${t("navAuth.signIn", "Sign in")}</a>`;
     }
 
     function renderSignedIn(container, { username, avatarUrl }) {
@@ -41,8 +41,8 @@
                     <span class="nav-auth-name">${escapeHtml(displayName)}</span>
                 </button>
                 <div class="nav-auth-dropdown">
-                    <a href="${ACCOUNT_URL}">${t("navAuth.profile", "Profile")}</a>
-                    <button type="button" class="nav-auth-signout">${t("navAuth.signOut", "Sign out")}</button>
+                    <a href="${ACCOUNT_URL}" data-i18n="navAuth.profile">${t("navAuth.profile", "Profile")}</a>
+                    <button type="button" class="nav-auth-signout" data-i18n="navAuth.signOut">${t("navAuth.signOut", "Sign out")}</button>
                 </div>
             </div>
         `;
@@ -109,6 +109,6 @@
 
     }
 
-    boot();
+    Promise.resolve(window.nodraTranslator?.ready).then(boot);
 
 })();

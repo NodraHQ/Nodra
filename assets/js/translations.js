@@ -1,103 +1,38 @@
-// Resolved relative to this script's own location (not the page's),
-// so translations load correctly regardless of how deep the page is
-// nested.
-const TRANSLATIONS_BASE_URL = new URL("../../translations/", document.currentScript.src).href;
+const TRANSLATIONS_BASE_URL = new URL("../../translations/", document.currentScript.src);
 
 class Translator {
-
     constructor() {
-
-        this.currentLanguage = localStorage.getItem("nodra-language") || "en";
-
+        this.currentLanguage = localStorage.getItem("nodra-language") === "pt" ? "pt" : "en";
         this.translations = {};
-
-    }
-
-    async init() {
-
-        await this.load(this.currentLanguage);
-
-        this.translatePage();
-
-        this.bindButtons();
-
-        document
-    .getElementById(`lang-${this.currentLanguage}`)
-    ?.classList.add("active");
-
-    }
-
-    async load(language) {
-
-        const response = await fetch(`${TRANSLATIONS_BASE_URL}${language}.json`);
-
-        this.translations = await response.json();
-
-    }
-
-    translatePage() {
-
-        document.querySelectorAll("[data-i18n]").forEach(element => {
-
-            const key = element.dataset.i18n;
-
-            if (this.translations[key]) {
-
-                element.innerHTML = this.translations[key];
-
-            }
-
-        });
-
-    }
-
-    bindButtons() {
-
-        const en = document.getElementById("lang-en");
-
-        const pt = document.getElementById("lang-pt");
-
-        if (en) {
-
-            en.addEventListener("click", () => this.changeLanguage("en"));
-
-        }
-
-        if (pt) {
-
-            pt.addEventListener("click", () => this.changeLanguage("pt"));
-
-        }
-
     }
 
     async changeLanguage(language) {
+        const url = new URL(`${language}.json`, TRANSLATIONS_BASE_URL);
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`Could not load ${language} translations`);
 
-    localStorage.setItem("nodra-language", language);
+        this.translations = await response.json();
+        this.currentLanguage = language;
+        localStorage.setItem("nodra-language", language);
+        document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+        document.documentElement.dataset.lang = language;
 
-    this.currentLanguage = language;
+        document.querySelectorAll("[data-i18n]").forEach(element => {
+            const message = this.translations[element.dataset.i18n];
+            if (!message) return;
 
-    await this.load(language);
-
-    this.translatePage();
-
-    document
-        .querySelectorAll(".language-switch button")
-        .forEach(button => button.classList.remove("active"));
-
-    document
-        .getElementById(`lang-${language}`)
-        ?.classList.add("active");
-
+            if (element instanceof HTMLMetaElement) {
+                element.content = message;
+            } else {
+                element.textContent = message;
+            }
+        });
     }
-
 }
 
 const translator = new Translator();
-
-// Exposto global - o botão único de idioma na home (ver home.js)
-// precisa chamar changeLanguage() de fora desse arquivo. Mesmo
-// padrão que outras cópias deste arquivo no projeto já usam.
 window.nodraTranslator = translator;
-
-translator.init();
+translator.ready = translator.changeLanguage(translator.currentLanguage).catch(error => {
+    translator.currentLanguage = "en";
+    console.error(error);
+});
