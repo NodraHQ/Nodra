@@ -1,8 +1,8 @@
 # Nodra VIP Tier System
 
 Version: 1.0
-Status: Implemented and deployed. Enforcement has a known gap — see Open Items.
-Last Updated: September 2026
+Status: Implemented in the repository. Enforcement varies by resource.
+Last Updated: December 2026
 
 ---
 
@@ -61,8 +61,7 @@ two are set together, by the same code paths (`verify-vip-payment`,
 a future code path forgets to set both. Any code checking "is this account VIP at
 all, regardless of tier" should keep checking `is_vip`; any code checking "which
 tier" needs `vip_tier` specifically, and should treat `vip_tier === null` as
-equivalent to Bronze when `is_vip` is true (this happens for admin-granted VIP with
-no tier chosen, and for old pre-tier grants).
+equivalent to Bronze when `is_vip` is true for legacy grants. The admin Users tab now passes an explicit tier when granting or changing VIP.
 
 ---
 
@@ -218,26 +217,9 @@ all other tickets regardless of creation time. Purely a display-order change in
 
 ---
 
-# Open Items (known, deliberately deferred, not forgotten)
+# Enforcement and open items
 
-- **Enforcement gap, the important one**: every limit in this document (room
-  player cap, monthly room limit, one-room-per-account, platform aggregate) is
-  enforced CLIENT-SIDE only, in each game's own JavaScript. None of it is backed by
-  an RLS policy or Edge Function check. A technically-savvy person could call the
-  Supabase REST API directly, skipping the site's JS entirely, and bypass all of
-  it. Assessed as acceptable launch risk (the worst case is a room exceeding its
-  intended cap, not a security/data breach — the cost math was worked through and
-  even a worst-case single incident doesn't blow the budget), but it should move
-  server-side eventually, the same way `vip-create-badge` / `vip-create-theme` /
-  `vip-create-saved-pack` already did for their quotas.
-- Roulette's "import from another room" mode always shows imported guests as
-  guests in history, even when the original player was a real account — see
-  `MATCH_HISTORY_ARCHITECTURE.md`'s Open Items for why the obvious fix broke RLS
-  and got reverted.
-- No self-service tier upgrade/downgrade UI beyond "pay again at a different
-  tier's price" — there's no prorating, no mid-cycle switch credit.
-- Admin-generated VIP codes now carry a `tier` field (chosen at generation time),
-  but there's still no UI for an admin to grant a specific tier via the
-  grant/revoke toggle on the Users tab — that path always implies whatever
-  `vip_tier` was already on the profile, or null/Bronze-equivalent for a fresh
-  grant.
+- The four live-room games apply their player caps, monthly room caps, active-room checks and platform connection limits in the client. Badge, theme and saved-pack creation quotas are checked by their Edge Functions.
+- Tournament has separate rules. `tournament-create` checks the Free limits of 32 participants and 10 creations per rolling 30 days. Its spectator cap uses Presence on the client. See [Tournament](TOURNAMENT_ARCHITECTURE.md).
+- Roulette's import-from-room mode still creates guest entries for imported players. See [Match history](MATCH_HISTORY_ARCHITECTURE.md).
+- Users can change tier by paying for another tier through the existing checkout. Prorating and mid-cycle credit are still open. Admins can select a tier on the Users tab and on generated VIP codes.

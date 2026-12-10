@@ -1,56 +1,17 @@
-# Nodra Match History, Host Payout Screen & VIP Scope
+# Nodra Match History and Planned Host Payouts
 
-Version: 1.1
-Status: Match history + guest routing implemented. Host payout screen and badge
-voucher mechanism NOT implemented (see Open Items). VIP scope has grown far past
-what this doc originally specified — see `VIP_TIER_ARCHITECTURE.md`.
-Last Updated: September 2026
+Version: 1.2
+Status: Match history and guest routing implemented. Automated prize payouts and grants from the results screen are planned.
+Last Updated: December 2026
 
----
+# Current implementation
 
-# Implementation Status (added Sept 2026 — read this before touching match history)
+- `match_history` stores account results across Time Attack, Show Down, Tap Rush and Roulette. `guest_participants` stores guest results for the host's history. Quest Drop has no live room.
+- Guests in live games can have an anonymous Supabase session and a user ID. When routing from an active session, distinguish guests with `session.user.is_anonymous`.
+- The write path varies by game. `roulette-record-winner` checks the winner's account type on the server and writes the appropriate result. `time-attack-update-ranking` updates placement in both tables using keys scoped to the matching round.
+- VIPs can grant in-app badges through Account. Match results and the planned payout screen are independent of those grants.
 
-What actually got built, and how it diverges from the original plan below:
-
-**`match_history` exists and is live**, matching the schema below, for all 4 games.
-One real deviation from the original design: a **second table,
-`guest_participants`**, was added as a companion. `match_history`'s insert policy
-requires `auth.uid() = user_id` — a logged-in-only requirement — so a genuinely
-anonymous player (no session at all) had no way to satisfy it. `guest_participants`
-is host-only-visible (not public like `match_history`), keyed by `nickname` instead
-of `user_id`, and is where non-logged-in players' results land instead. The routing
-decision (which table a given result goes to) happens per-player, per-game, in each
-game's own `play.js`.
-
-**Anonymous auth changed the ground under this feature — read carefully.** Guests
-now get a real (if anonymous) Supabase session via `signInAnonymously()`, for an
-unrelated reason (RLS needed a real identity to scope guest player-row permissions
-to, see `VIP_TIER_ARCHITECTURE.md`'s security section). The side effect: any code
-that decided "logged in vs guest" by checking `if (userId)` broke, because
-`getCurrentUserId()` now *always* returns something, even for guests. This caused
-two real, separately-discovered bugs — guest names showing as "?" in host room
-history, and guest placement never being recorded in Time Attack (a bug that lived
-in the `time-attack-update-ranking` Edge Function itself, not just client code,
-and required a real production report to notice, since it never causes an error,
-just silently updates zero rows).
-
-**The fix pattern, if you're routing to `match_history` vs `guest_participants`
-anywhere new**: do not check truthiness of a user id. Check
-`session.user.is_anonymous` explicitly (a real field Supabase exposes for exactly
-this). A small `isAnonymousSession()` helper exists in each game's `play.js` for
-this. If you're doing an UPDATE against one of these two tables based on a stored
-row (not a live session, e.g. recalculating a ranking after the fact), the more
-robust pattern is: don't branch on a check at all — attempt the update against
-*both* tables unconditionally, scoped by a natural key (nickname + room_code +
-round_number for guests, user_id + room_code + round_number for real accounts). The
-`WHERE` clause on whichever table doesn't apply simply matches zero rows; no
-if/else needed, and no future auth change can silently break the routing again.
-
-**Host payout screen, prize sending, badge-grant-from-payout-screen: still not
-built.** Everything in the "Host Payout Screen" section below is still the plan,
-not the implementation. What exists instead today: badges are created and granted
-from the VIP's own account page (not from an end-of-game screen), independent of
-match results.
+The sections below describe the original schema and the proposed payout flow. Use the current clients and Edge Functions as the implementation reference.
 
 ---
 
@@ -129,35 +90,11 @@ create table match_history (
 A person can have two rows for the same room — one as host, one as player — if they
 did both, which is allowed and not deduplicated.
 
-## Visibility: public, by explicit decision
+## Visibility and writes
 
-Unlike `wallet_evm` and per-event earnings (which stay owner+host-only, per
-`LOGIN_WALLET_ARCHITECTURE.md`'s Profile section), match history is public to any
-logged-in user — this was a deliberate choice, reasoned through live, not an
-oversight or a default. It joins the public layer (username, socials, badges).
+Account history is intended to be visible to signed-in users. Guest results are scoped to the host. The EVM address displayed in the profile has its own visibility rules, documented in [Login, wallet and payouts](LOGIN_WALLET_ARCHITECTURE.md#profile).
 
-```sql
-alter table match_history enable row level security;
-
-create policy "qualquer usuário logado lê o histórico de qualquer um"
-    on match_history for select
-    to authenticated
-    using (true);
-
-create policy "usuário só grava a própria linha"
-    on match_history for insert
-    to authenticated
-    with check (auth.uid() = user_id);
-```
-
-The insert policy matters for a real reason, not just tidiness: without `auth.uid() =
-user_id`, any logged-in user could fabricate history rows claiming someone else
-played or won something they didn't. Each person's own client writes only their own
-row, when their own game ends (or when they finish hosting).
-
-No update/delete policy for users — history isn't user-editable. Deletion only
-happens via the retention job below, using the service role, which bypasses RLS by
-design.
+The original policy for client inserts scopes writes to `auth.uid() = user_id`. Server-side paths such as the Roulette winner and Time Attack ranking functions also write results. The SQL above is a historical schema sketch. Current game flows also use fields such as `round_number`.
 
 ## Where it lives in the UI
 
@@ -165,14 +102,9 @@ A dedicated tab in the account profile — not a list dumped into the main profi
 view. Filterable by game. This was explicit: a giant unfiltered list on the main
 profile page was rejected in favor of its own tab.
 
-## Retention
+## Planned retention
 
-Same window already defined for host room/payout retention in
-`LOGIN_WALLET_ARCHITECTURE.md`: **30 days default, 180 days (6 months) for VIP**. This
-is not a new policy — it's the same rule, now also applied to `match_history`. One
-scheduled cleanup job can prune both, checking each row's owner's `is_vip` to pick the
-right cutoff. That job still doesn't exist yet (noted as an open item before, still
-open — see below).
+The proposed cutoff for match history is 30 days for Free and 180 days for VIP. The checkout does not define a scheduled cleanup job for match history.
 
 ---
 
@@ -225,30 +157,9 @@ later just to add a button that was always going to belong there.
 
 ---
 
-# VIP Scope, v1 — SUPERSEDED, see VIP_TIER_ARCHITECTURE.md
+# VIP tiers
 
-This section is left below for history only. It was accurate as of August 2026, when
-retention was the only decided VIP perk. That is no longer true — VIP grew into a
-full 3-tier system (Bronze/Prata/Gold) with per-tier room-size limits, creation
-quotas for badges/themes/packs, a platform-wide connection cap, and more. None of
-that is documented in this file. Read `VIP_TIER_ARCHITECTURE.md` for the current,
-accurate picture. The paragraphs below are kept only so old context isn't lost, not
-as current guidance.
-
-The only VIP perk that is actually decided and specified, anywhere, is the retention
-window: 30 days default vs. 180 days (6 months) for VIP, applying to host room/payout
-records and now `match_history` alike.
-
-Everything else from the early product roadmap (badges as a VIP-only perk, wallet
-abstraction, on-chain registration, custom themes, VIP-only Academy courses) was
-brainstormed early on but never scoped or decided for v1. This document does not
-invent new VIP perks to fill that gap — if more VIP perks are wanted, that's a
-decision to make explicitly, the same way every other piece in this project has been,
-not something to assume from an old roadmap sketch.
-
-`profiles.is_vip` and the admin panel's grant/revoke action already exist and work
-(`admin-grant-vip` Edge Function, built and deployed) — what's missing is anything
-beyond retention that actually checks `is_vip` and changes behavior.
+See [VIP tiers](VIP_TIER_ARCHITECTURE.md) for current quotas and enforcement. Match-history retention and tournament history have separate rules.
 
 ---
 
@@ -270,7 +181,4 @@ beyond retention that actually checks `is_vip` and changes behavior.
   a row claiming to be someone else). Reverted. The correct fix needs an Edge
   Function running with the service role to do this insert, not a direct client
   write — not yet built.
-- See `VIP_TIER_ARCHITECTURE.md`'s own Open Items for tier-limit enforcement gaps
-  (room/pack/badge/theme caps are enforced client-side only, not at the RLS/Edge
-  Function level — a technically-savvy user could bypass them by calling the
-  Supabase REST API directly instead of going through the site).
+- Check the configured retention job and policy for match history before describing the proposed 30/180-day windows as active.

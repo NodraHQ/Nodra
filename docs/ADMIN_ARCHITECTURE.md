@@ -1,8 +1,8 @@
 # Nodra Admin Panel Architecture
 
 Version: 1.0
-Status: Approved for build, not yet implemented
-Last Updated: August 2026
+Status: Implemented in the repository
+Last Updated: December 2026
 
 ---
 
@@ -56,8 +56,7 @@ create table admins (
 ```
 
 This table needs no RLS policy granting broad read access — it's checked only from
-inside Edge Functions, using the service role key, which bypasses RLS by design. A
-regular client (anon key) gets nothing from this table either way.
+inside Edge Functions, using the service role key, which bypasses RLS by design. Regular client roles should have no access to this table.
 
 Keeping this separate from `profiles` (rather than an `is_admin` boolean column) means
 admin status is never at risk of being accidentally exposed through the profile system
@@ -68,29 +67,18 @@ admin status is never at risk of being accidentally exposed through the profile 
 The very first admin can't be created through the panel — there's no admin yet to
 authorize it. The first row in `admins` must be inserted manually, once, via the
 Supabase SQL Editor, for one trusted account. Every admin after that can be granted
-through the panel itself (an "admin management" action, also gated the same way as
-everything else).
+through the same database provisioning process. The current panel manages VIP access and user content.
 
 ---
 
 # What the Panel Shows
 
-- **Live rooms** — across all 5 NDQuest games (Quest Drop, Time Attack, Show Down, Tap
-  Rush, Roulette). Reads the game-specific room tables (`time_attack_rooms`,
-  `showdown_rooms`, etc.) directly from the Edge Function. This does not violate
-  NDQuest's no-cross-import rule (`NDQUEST_ARCHITECTURE.md`) — that rule is about game
-  *code* not depending on other games' files. The admin panel is its own, separate,
-  self-contained area reading the same underlying Supabase project, the same way each
-  game already does independently.
-- **User overview** — list/search of profiles, VIP status, join date.
-- **VIP granting** — toggle a user's `is_vip`.
-- **Badge granting outside the normal flow** — the same signed-voucher mint mechanism
-  from `LOGIN_WALLET_ARCHITECTURE.md`'s Badges section, just triggered by an admin
-  instead of a host at end-of-game. Still "mint now" or "make available" — an admin
-  isn't a third option, they're using the same two paths a host has.
-- **Analytics** — both aggregate counts (total users, rooms created, badges minted)
-  and engagement over time (signups/activity by day). Exact metrics and chart shapes
-  are a build-time detail, not specified further here.
+- **Live rooms** from Time Attack, Show Down, Tap Rush and Roulette, plus tournaments. Quest Drop runs locally and has no live room table.
+- **Users and VIP** with user search, tier selection, grants and revocation, redeemable codes and activity.
+- **Content and badges** with badge inventory and revocation, direct grants of themes and question packs, and review queues for submitted themes and packs.
+- **Support and analytics** with ticket replies and status changes, and platform metrics.
+
+The browser calls the relevant `admin-*` Edge Function. The functions use the shared [admin authorization wrapper](../supabase/functions/_shared/adminAuth.ts).
 
 ---
 
@@ -110,38 +98,13 @@ nothing else, not even which parts of the panel exist.
 
 # Audit Log
 
-Every admin action writes a row to `admin_audit_log`, inside the same Edge Function
-call that performs the action — not as an afterthought bolted on later:
-
-```sql
-create table admin_audit_log (
-    id uuid primary key default gen_random_uuid(),
-    admin_id uuid not null references auth.users(id),
-    action text not null,              -- e.g. 'grant_vip', 'revoke_vip', 'mint_badge'
-    target_user_id uuid references auth.users(id),
-    details jsonb,                     -- action-specific extra data (e.g. badge id)
-    created_at timestamptz not null default now()
-);
-```
-
-Like `admins`, this table needs no client-facing RLS policy — it's written and read
-only from inside Edge Functions via the service role key. This was decided up front,
-not deferred: an audit log only covers actions taken after it exists, so retrofitting
-one later would leave a permanent gap for everything granted before it was added.
-
----
-
-# Open Items (known, deliberately deferred, not forgotten)
-
-- Exact list and signatures of the Edge Functions (one per action vs. a few
-  multi-purpose ones) — build-time detail.
-- Exact analytics metrics and chart types.
+Mutations such as granting VIP call `logAdminAction` with the admin ID, action, target and details. The helper writes to `admin_audit_log` in a separate database request. The audit entry and the change are therefore separate operations. Check each function for what it records. Access to audit data belongs in authorized server-side code.
 
 ---
 
 # Final Principle
 
-The admin panel is the highest-privilege surface in Nodra — it can grant VIP, mint
-badges outside the normal audit trail, and see any user's restricted data. It gets the
+The admin panel is the highest-privilege surface in Nodra — it can grant VIP, manage
+badges and other user content, and see any user's restricted data. It gets the
 strongest protection in the codebase on purpose: the actual secret capable of doing
 any of that never leaves Supabase's own servers.

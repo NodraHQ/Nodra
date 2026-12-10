@@ -7,7 +7,7 @@ full reasoning for each database change.
 
 ## The browser is untrusted
 
-Everything in `assets/js`, `ndquest/*`, `account/*` and `admin/*` runs in the
+Everything in `assets/js`, `academy/*`, `ndquest/*`, `account/*` and `admin/*` runs in the
 visitor's browser with the publishable key plus their session token. Anyone can
 open the console and call the same Supabase APIs with any values. Anonymous
 guests in the games are also role `authenticated`.
@@ -20,13 +20,11 @@ guests in the games are also role `authenticated`.
 - **New user-editable column on `profiles`?** Add it to both `GRANT insert (...)`
   and `GRANT update (...)`, or the update fails with "permission denied".
   Never grant `is_vip`, `vip_tier` or `vip_expires_at`.
-- **Scores, VIP, badges, payments** only change through Edge Functions using the
-  service role key.
+- **Protected scores, VIP status, badge grants and payment claims** change through Edge Functions. The November migration specifically protects Show Down totals and Time Attack correct-answer counts. Follow the write path for the game or resource you are changing.
 
 ## Edge Functions
 
-- Anything only the room host may do calls `requireRoomHost()` from
-  `_shared/gameAuth.ts`.
+- Use `requireRoomHost()` from `_shared/gameAuth.ts` for host-only live-room Edge Functions. Tournament functions use the owner checks in `_shared/tournamentAuth.ts`.
 - One answer per question: Show Down relies on the unique index on
   `showdown_answers (player_id, question_index)` and must stop if the insert
   fails; Time Attack uses `time_attack_players.answered_question_ids`.

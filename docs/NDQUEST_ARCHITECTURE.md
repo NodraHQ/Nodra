@@ -2,7 +2,7 @@
 
 Version: 1.0
 Status: Stable
-Last Updated: August 2026
+Last Updated: December 2026
 
 ---
 
@@ -21,7 +21,7 @@ Any implementation that violates this document should be considered incorrect.
 NDQuest lives at the repository root, next to academy/ and about/, fully self-contained (see ACADEMY_ARCHITECTURE.md's Migration Note for why verticals don't share assets).
 
 ndquest/
-  index.html          (NDQuest landing, category tabs: Quiz / Ação / Sorteio)
+  index.html          (NDQuest landing, category sidebar: Quiz / Action / Raffle / Tournament)
   quest-drop/          (envelope-opening quiz, host-only, prize distribution)
   time-attack/          (race-the-clock quiz)
   show-down/          (live synchronized quiz, everyone answers together)
@@ -31,6 +31,9 @@ ndquest/
                       roulette_rooms columns: current_pool, spin_status,
                       spin_started_at, current_winner_name/index.
                       Import mode has no live room behind it, host-only.)
+  tournament/        (knockout brackets and leagues, with live viewing)
+  submit/            (community submissions)
+  claim.html         (badge claim entry point)
 
 # Rule: No Cross-Imports
 
@@ -98,21 +101,25 @@ Before delivering: `node --check` the file, confirm no duplicate answer within a
 
 ---
 
+Bundled packs are registered in each game's manifest. Quiz games also have custom-pack flows. Document the supported inputs at each game's entry point. Eligible VIP accounts can save custom packs through `vip-create-saved-pack` and reuse them from the saved-pack selector.
+
 # Branding / Theme Rules
 
 Themes live in `branding/{theme-name}/{theme-name}.js` per game, validated against `branding/theme-schema.js`'s `validateTheme()` before being trusted. A theme that fails validation must not ship.
 
 A theme needs, at minimum: primary/background/text colors (with light and dark-adjacent variants), fonts, a logo path, and a bilingual slogan. If a logo has light-colored text and will sit on a light paper/card background, set a dark `logoBackground` so it stays legible — this was a real bug the first time a light-on-light logo was used.
 
-New themes are registered in that game's `branding-manifest.js`. A theme file existing on disk without a manifest entry does nothing — always check both.
+Static themes are registered in each game's `branding-manifest.js`. Remote themes are loaded through `ndquest-get-themes` for the relevant game slug. Include the publishable key in the `apikey` header even when the visitor has no session. The request also sends the session token, or the publishable key for a visitor without a session.
 
 ---
 
 # Prize Distribution (Quest Drop)
 
-Quest Drop supports two reward modes, both landing on whole, human-friendly numbers rather than random cents:
+Quest Drop supports a prize list by difficulty or a numeric budget. Numeric rewards can be allocated by weight or entered as a fixed value per difficulty:
 
 **Weight mode** (default): the host sets a relative weight per difficulty (default 3/5/7, not a percentage — weights don't need to sum to 100). The total budget is split by weight, in whole currency units, using a largest-remainder method applied per individual envelope (not per difficulty tier and then divided) — this is what guarantees envelopes of the same difficulty come out identical whenever the math allows it. When a budget doesn't divide evenly, the UI must warn and suggest the nearest budget that would.
+
+**Prize list**: the host enters prizes and stock by difficulty. The game uses the selected tier's stock when revealing a prize.
 
 **Fixed mode**: the host types the exact value per difficulty directly. No calculation happens; the total is derived and shown, not entered.
 

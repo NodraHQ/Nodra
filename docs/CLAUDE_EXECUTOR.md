@@ -46,7 +46,7 @@ ACADEMY_ARCHITECTURE.md
 
 MODULE_TEMPLATE.md
 
-The latest completed Academy module.
+The reference module for the intended learning path, listed in [MODULE_TEMPLATE.md](MODULE_TEMPLATE.md).
 
 These documents always override assumptions.
 
@@ -64,7 +64,7 @@ If something already exists, copy it and replace only what is necessary.
 
 # Module Base
 
-Always use the latest completed module as the implementation template.
+Use the reference module for the intended learning path. Confirm its quiz and badge behavior before copying the module script.
 
 Never start from scratch.
 
@@ -176,7 +176,7 @@ Navigation
 
 Keep everything else identical.
 
-All shared asset paths are relative to academy/, one level up from a module's own folder. For example, a module at academy/08-stablecoins/index.html links its shared CSS as ../assets/css/variables.css, not ../../assets/css/variables.css. Never link to a path outside of academy/.
+All shared asset paths are relative to academy/, one level up from a module's own folder. For example, a module at academy/08-stablecoins/index.html links its shared CSS as ../assets/css/variables.css, not ../../assets/css/variables.css. Keep lesson assets inside `academy/`. Preserve the shared sign-in link to `account/` and the existing Supabase integration for badges on Crypto A to Z.
 
 ---
 

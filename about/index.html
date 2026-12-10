@@ -56,6 +56,7 @@
                     <button type="button" class="docs-nav-child" data-section="tap-rush">Tap Rush</button>
                     <button type="button" class="docs-nav-child" data-section="roulette">Roulette</button>
                     <button type="button" class="docs-nav-child" data-section="quest-drop">Quest Drop</button>
+                    <button type="button" class="docs-nav-child" data-section="tournament" data-i18n="docs.tournament.h">Tournament</button>
                 </div>
 
                 <button type="button" class="docs-nav-item" data-section="badges">Badges</button>
@@ -73,20 +74,20 @@
 
                 <section class="docs-panel" id="section-academy">
                     <h2 data-i18n="docs.academy.h">Academy</h2>
-                    <p class="docs-lead" data-i18n="docs.academy.lead">Free, self-paced courses on blockchain and Web3. Ten modules, one quiz each, one badge per module completed.</p>
+                    <p class="docs-lead" data-i18n="docs.academy.lead">Two free, self-paced learning paths covering blockchain, DeFi and your first crypto transactions.</p>
 
                     <h3 data-i18n="docs.academy.structure.h">Structure</h3>
-                    <p data-i18n="docs.academy.structure.p">Academy has <strong>10 modules</strong>, in a fixed order: Blockchain, Wallets, Networks, Assets, DeFi, Lending, Yield, Stablecoins, Security, and Final Project. Each module is a self-contained reading page ending in a quiz. There's no enrollment step and no prerequisite check - any module can be opened directly, though the content is written assuming you've read the ones before it.</p>
+                    <p data-i18n="docs.academy.structure.p"><strong>Crypto A to Z</strong> has 10 modules, from Blockchain through Final Project, including Stablecoins and Security. <strong>Your First Cryptos</strong> has three modules on buying, wallets and peer-to-peer trading. Each module ends with a quiz and can be opened directly.</p>
 
                     <h3 data-i18n="docs.academy.quizzes.h">Quizzes</h3>
                     <p data-i18n="docs.academy.quizzes.p">Every module ends with a quiz covering that module's content. The quiz is complete once every question has been answered at least once - it doesn't require a perfect score, and there's no time limit or attempt limit. Retaking a quiz is always allowed and never removes a badge already earned.</p>
 
                     <h3 data-i18n="docs.academy.badges.h">Badges</h3>
-                    <p data-i18n="docs.academy.badges.p">Finishing a module's quiz grants that module's badge automatically, the moment the last question is answered. This only works if you're logged in - the page checks your session at that exact moment. If you're not logged in, the quiz still completes normally, but a message tells you to log in to claim the badge; nothing is queued or retroactively granted after logging in later.</p>
+                    <p data-i18n="docs.academy.badges.p">A signed-in user earns an in-app badge by answering every question in a Crypto A to Z quiz. Final Project awards the tenth badge. You can take quizzes as a guest and retake them after signing in to earn the badge. Your First Cryptos has practice quizzes without badge awards.</p>
 
                     <div class="docs-facts">
-                        <div class="docs-facts__row"><dt data-i18n="docs.academy.facts.modules.k">Modules</dt><dd data-i18n="docs.academy.facts.modules.v">10</dd></div>
-                        <div class="docs-facts__row"><dt data-i18n="docs.academy.facts.badge.k">Badge per module</dt><dd data-i18n="docs.academy.facts.badge.v">Yes, on quiz completion</dd></div>
+                        <div class="docs-facts__row"><dt data-i18n="docs.academy.facts.modules.k">Modules</dt><dd data-i18n="docs.academy.facts.modules.v">13 across two learning paths</dd></div>
+                        <div class="docs-facts__row"><dt data-i18n="docs.academy.facts.badge.k">Badge per module</dt><dd data-i18n="docs.academy.facts.badge.v">Crypto A to Z only, on quiz completion</dd></div>
                         <div class="docs-facts__row"><dt data-i18n="docs.academy.facts.login.k">Login required to earn badge</dt><dd data-i18n="docs.academy.facts.login.v">Yes</dd></div>
                         <div class="docs-facts__row"><dt data-i18n="docs.academy.facts.passing.k">Passing score required</dt><dd data-i18n="docs.academy.facts.passing.v">No - answering all questions is enough</dd></div>
                         <div class="docs-facts__row"><dt data-i18n="docs.academy.facts.retake.k">Retake limit</dt><dd data-i18n="docs.academy.facts.retake.v">None</dd></div>
@@ -94,6 +95,13 @@
                     </div>
 
                     <div class="docs-callout" data-i18n="docs.academy.callout"><strong>Note:</strong> module badges are the same badge system used everywhere else on the platform (see the Badges section) - they show up on your profile and inside NDQuest games exactly like any other badge.</div>
+                </section>
+
+                <section class="docs-panel" id="section-tournament" hidden>
+                    <h2 data-i18n="docs.tournament.h">Tournament</h2>
+                    <p class="docs-lead" data-i18n="docs.tournament.lead">Organize a knockout bracket or a points-table league for any game. Enter the results and NDQuest updates the bracket or standings.</p>
+                    <p data-i18n="docs.tournament.limits">Free accounts can create up to 10 tournaments per 30 days with up to 32 participants each. VIP accounts can create tournaments without a monthly quota.</p>
+                    <p><a href="../ndquest/tournament/index.html" data-i18n="docs.tournament.cta">Open Tournament</a></p>
                 </section>
 
                 <!-- ===================================================== -->
@@ -269,9 +277,9 @@
 
                     <h3 data-i18n="docs.vip.tiers.h">Tiers and pricing</h3>
                     <div class="docs-facts">
-                        <div class="docs-facts__row"><dt data-i18n="docs.vip.tiers.bronze.k">Bronze</dt><dd data-i18n="docs.vip.tiers.bronze.v">$5/month - live rooms up to 100 players</dd></div>
-                        <div class="docs-facts__row"><dt data-i18n="docs.vip.tiers.prata.k">Prata</dt><dd data-i18n="docs.vip.tiers.prata.v">$20/month - live rooms up to 250 players</dd></div>
-                        <div class="docs-facts__row"><dt data-i18n="docs.vip.tiers.gold.k">Gold</dt><dd data-i18n="docs.vip.tiers.gold.v">$50/month - live rooms up to 1,000 players, priority support</dd></div>
+                        <div class="docs-facts__row"><dt data-i18n="docs.vip.tiers.bronze.k">Bronze</dt><dd data-i18n="docs.vip.tiers.bronze.v">US$5 per 30 days, live rooms up to 100 players</dd></div>
+                        <div class="docs-facts__row"><dt data-i18n="docs.vip.tiers.prata.k">Prata</dt><dd data-i18n="docs.vip.tiers.prata.v">US$20 per 30 days, live rooms up to 250 players</dd></div>
+                        <div class="docs-facts__row"><dt data-i18n="docs.vip.tiers.gold.k">Gold</dt><dd data-i18n="docs.vip.tiers.gold.v">US$50 per 30 days, live rooms up to 1,000 players and priority support</dd></div>
                     </div>
                     <p data-i18n="docs.vip.tiers.p">One payment covers <strong>30 days</strong>. Paying again before the current period ends extends it - the new 30 days are added on top of the existing expiry date, not from the moment of payment, so paying early never wastes time. Paying for a different tier while already VIP switches you to that tier's price and limits going forward.</p>
 

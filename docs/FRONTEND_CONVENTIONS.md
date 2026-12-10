@@ -24,6 +24,4 @@ This matches the general "logo goes up one level, and up again if you're already
 the top of that level" pattern used elsewhere on the web — nothing exotic, just
 applied consistently.
 
-Rolled out to: Time Attack (`ndquest/time-attack/play/index.html`, August 2026). Not
-yet rolled out everywhere — update other pages' logos to this rule as you're already
-touching them for something else, per the note above.
+Examples in the current code include the Academy and About landing pages, Time Attack's player screen, and the Show Down, Roulette and Tournament host pages. When touching another page, check that its logo points to the landing page for the appropriate level.

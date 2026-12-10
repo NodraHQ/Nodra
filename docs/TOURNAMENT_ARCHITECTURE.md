@@ -1,8 +1,8 @@
 # Nodra Tournament (NDQuest category)
 
 Version: 1.1
-Status: Implemented. Needs the SQL applied and the 4 functions deployed (see "Deploy").
-Last Updated: October 2026
+Status: Front end and Edge Functions implemented in the repository. See Deploy for database prerequisites.
+Last Updated: December 2026
 
 ---
 
@@ -224,23 +224,22 @@ viewers resolve it by name, falling back to the default if they cannot see it
 
 # Deploy
 
-1. Run the SQL (the SQL given in the chat is the full schema for a fresh
-   database; an existing database needs the migration that adds
-   `last_activity_at` and the new `tournament_apply_changes` signature).
-2. Deploy the functions:
-   ```
-   npx supabase functions deploy tournament-create
-   npx supabase functions deploy tournament-record-result
-   npx supabase functions deploy tournament-edit-result
-   npx supabase functions deploy tournament-touch
-   ```
-3. Front-end files need no deploy.
+The existing database must have the Tournament tables, policies, `last_activity_at` and the current `tournament_apply_changes` RPC described above. The repository contains [a security hardening migration](../supabase/migrations/20261109230000_security_hardening.sql) for an existing schema. A fresh deployment still needs a versioned baseline for the tables, policies and RPCs, plus any upgrades from older schemas. Capture and verify those in a staging database before using the migrations to provision a fresh project.
+
+After provisioning the database, deploy to the intended Supabase project:
+
+```sh
+npx supabase functions deploy tournament-create --project-ref <project-ref>
+npx supabase functions deploy tournament-record-result --project-ref <project-ref>
+npx supabase functions deploy tournament-edit-result --project-ref <project-ref>
+npx supabase functions deploy tournament-touch --project-ref <project-ref>
+```
+
+Publish the static files through the regular site deploy. Verify creation, result entry and editing, viewer updates, and history against the target project.
 
 # Open Items
 
-- Limits (Free 10 per 30 days, 32 participants; viewer cap) are client or
-  per-function constants, same gap documented in `VIP_TIER_ARCHITECTURE.md`. The
-  Presence cap is not server enforced.
+- `tournament-create` checks the Free limits of 10 creations per rolling 30 days and 32 participants on the server. The viewer cap is a client-side Presence limit.
 - 30-minute closing vs long leagues (see Inactivity trade-off).
 - League draw/points rules are fixed at 3/1/0 with the tie-breakers above, no UI
   to change them yet (the engine already reads `config.points`).

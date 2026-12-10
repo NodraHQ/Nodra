@@ -4,36 +4,13 @@ Ativação de evento em HTML, CSS e JavaScript puro (sem build, sem frameworks).
 
 ## Estrutura do projeto
 
-```
-/
-├── index.html
-├── style.css
-├── script.js          → lógica do jogo (não precisa ser alterado para novos eventos)
-│
-├── assets/
-│   ├── logos/          → logos usadas pelos temas de marca
-│   ├── textures/        → texturas de fundo dos envelopes (opcional)
-│   ├── images/          → outras imagens do projeto
-│   ├── icons/           → ícones diversos
-│   └── sounds/          → sons (se algum dia forem usados)
-│
-├── questions/            → pacotes de perguntas (conteúdo)
-│   ├── questions-manifest.js
-│   ├── demo.js
-│   └── evervalue.js
-│
-└── branding/              → temas de marca (identidade visual)
-    ├── branding-manifest.js
-    ├── default/
-    │   └── default.js
-    └── evervalue/
-        └── evervalue.js
-```
+- `index.html`, `style.css` e `script.js` contêm a tela e a lógica do jogo.
+- `i18n/translations.js` contém os textos em português e inglês.
+- `questions/` contém os pacotes estáticos, como `crypto-basics.js`, e o manifesto.
+- `branding/` contém os temas estáticos, o manifesto e `theme-schema.js`.
+- `assets/` contém logos e arquivos auxiliares de interface e integração com Supabase.
 
-`script.js` só conhece o conteúdo e a identidade visual através dos dois
-arquivos de manifesto. Isso significa que, para cada novo evento, você
-normalmente só edita `questions/` e `branding/` — o restante do projeto
-permanece igual.
+O host também pode importar perguntas personalizadas na configuração. Contas VIP podem salvar um pacote para usar novamente. Os temas remotos aplicáveis ao Quest Drop são carregados pelo Supabase junto com os temas estáticos disponíveis.
 
 ## Convenção de nomes (importante)
 
@@ -54,13 +31,12 @@ dentro de cada arquivo pode ter a formatação "bonita" que quiser
 
 ## Como adicionar um novo pacote de perguntas
 
-1. Duplique `questions/demo.js` e renomeie usando o slug do parceiro
+1. Duplique `questions/crypto-basics.js` e renomeie usando o slug do parceiro
    (ex.: `questions/pagfinance.js`).
-2. Preencha `name` e os arrays `easy`, `medium` e `hard` seguindo o mesmo
-   formato já usado em `demo.js`.
+2. Preencha `name` em PT e EN e os arrays `questions.easy`, `questions.medium` e `questions.hard` seguindo o exemplo. Cada pergunta tem enunciado e quatro alternativas nos dois idiomas, e o índice `correct` começa em zero.
 3. Abra `questions/questions-manifest.js` e:
    - importe o novo arquivo no topo;
-   - adicione-o ao array `packs`.
+   - adicione-o ao array `questionPacks`.
 4. O pacote aparece automaticamente no seletor "Pacote de perguntas" da
    tela de configuração.
 
@@ -70,8 +46,7 @@ dentro de cada arquivo pode ter a formatação "bonita" que quiser
    dentro dela** usando o mesmo slug do pacote de perguntas do parceiro
    (ex.: `branding/pagfinance/pagfinance.js`).
 2. Nesse arquivo, ajuste `name`, as `colors` (`primary`, `primaryLight`,
-   `background`) e, se quiser, `slogan` (frase curta exibida no hero da
-   tela de envelopes — deixe `null` para não exibir nenhuma).
+   `background`) e confira os demais campos em `branding/theme-schema.js`. Para exibir slogan, preencha `slogan.pt` e `slogan.en`; para omiti-lo, use `null`.
 3. Se o parceiro tiver logo, salve o arquivo em `assets/logos/` (ex.:
    `assets/logos/pagfinance.png`) e aponte `logo` para esse caminho.
    Se a logo tiver partes claras que ficariam "apagadas" sobre o papel
@@ -82,9 +57,13 @@ dentro de cada arquivo pode ter a formatação "bonita" que quiser
    Caso não queira, deixe `envelopeTexture: null`.
 5. Abra `branding/branding-manifest.js` e:
    - importe o novo arquivo no topo;
-   - adicione-o ao array `themes`.
+   - adicione-o ao array `rawThemes` com o tema e seu `source`.
 6. O tema aparece automaticamente no seletor "Tema da empresa" da tela
    de configuração.
+
+## Modos de prêmio
+
+A configuração aceita lista de prêmios com estoque por dificuldade ou valores numéricos. Para valores, o host pode distribuir um orçamento por pesos ou definir um valor fixo por dificuldade.
 
 ## Observação sobre módulos ES
 

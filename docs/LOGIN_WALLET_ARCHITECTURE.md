@@ -1,8 +1,8 @@
 # Nodra Login, Wallet & Payout Architecture
 
 Version: 1.0
-Status: Approved for build, not yet implemented
-Last Updated: August 2026
+Status: Accounts, profiles, EVM addresses and in-app badges are implemented. Automated prize payouts and on-chain badge minting are planned.
+Last Updated: December 2026
 
 ---
 
@@ -96,53 +96,21 @@ stuck unconfirmed with no way to confirm it.
   Confirm email back on. Do this before launch, not after — the default provider isn't
   meant for production volume either.
 
-Login is **optional and feature-gated**, not required to use Nodra:
-
-- Playing a game: never requires login, exactly as it works today (session nickname).
-  A player who wins without being logged in gets paid manually — the host types their
-  address in at payout time. Nothing is saved for that player.
-- Hosting a game with no prize and no badge involved: never requires login, exactly as
-  it works today.
-- Hosting a game that will distribute a badge and/or an on-chain prize: **requires
-  login**. This is what gives the room a `host_id`, which is what makes the
-  restricted-visibility rule below enforceable.
+Nodra supports guest play in NDQuest. Live games can create an anonymous Supabase session for guests. Features tied to a persistent account, such as earning Academy badges, require email/password or Google sign-in. Prize transfers are handled outside the current game flow.
 
 ---
 
 # Profile
 
-One `profiles` table, extended from the login identity, with two distinct visibility
-layers. Do not merge them into a single access level — they were deliberately split.
+A signed-in visitor can open `/account/perfil.html?u=<username>`. The profile reads from `profiles_public` and displays the username, bio, avatar, social links, VIP status and the EVM address when one is available. The address is intentionally visible on that profile so event organizers can copy it and send rewards directly. Badge ownership is read from `user_badges`.
 
-## Public layer (visible to any logged-in user)
-
-- `username` (chosen by the user, unique — this is what a profile URL is keyed on,
-  e.g. `nodra.xyz/perfil/<username>`)
-- `x_handle`, `telegram_handle`, `instagram_handle` (free text for now, not
-  OAuth-verified)
-- Badges earned
-
-## Restricted layer (visible only to the profile's owner, and to the host of the
-specific event a given line item belongs to)
-
-- `wallet_evm` (see "Wallets" below — the only wallet field in v1)
-- What the user won, per event, and from which host/room
-
-A host seeing a restricted line does **not** imply they can see any other host's data
-about the same user — the restriction is scoped per event, not "any host can see
-anyone's earnings."
-
-## Deferred for later expansion
-
-- `wallet_solana`, `wallet_stellar` — intentionally left out of the v1 schema, not
-  just unused. Add them back only when multi-chain payout is actually being built,
-  not preemptively.
+Profile edits are scoped to the owner. Event and payout records should follow their own access rules. The wallet address shown on a profile is separate from any record of prizes sent or received.
 
 ---
 
 # Wallets
 
-Wallet connection is a separate, explicit action from login — never automatic.
+Signing in and adding a wallet are separate steps. A user can connect via Reown AppKit or enter an EVM address manually. The app can reuse the address from a wallet already connected through AppKit.
 
 **v1 uses a single wallet-connect surface: Reown AppKit** (formerly WalletConnect),
 covering EVM chains including Avalanche. This is the only kit in v1. The earlier plan
@@ -154,9 +122,13 @@ editable afterward (a user can paste a different address without connecting).
 
 ---
 
-# Chain: Avalanche, full, v1
+# Existing payments
 
-Both badge minting and prize payment happen on Avalanche in v1. This was a deliberate
+VIP purchases and theme submissions use server-side verification of stablecoin transfers. Supported network and token pairs are defined in [the shared payment verifier](../supabase/functions/_shared/paymentVerification.ts). These payments are independent of event prizes.
+
+# Planned prize payouts and badge minting on Avalanche
+
+The proposed v1 uses Avalanche for badge minting and prize payment. This was a deliberate
 simplification, not a technical limitation — see "Rejected Approaches" for what was
 considered and dropped in favor of this.
 
@@ -176,7 +148,7 @@ before any new chain is added — do not assume it "just works" everywhere.
 
 ---
 
-# Badges
+# Planned on-chain badge minting
 
 Badge eligibility is proven by a **signed voucher**: when the host grants a badge to a
 player, the backend signs an attestation ("wallet X may mint badge Y"). The mint
@@ -210,7 +182,7 @@ build one. This is a real advantage of the no-custody model and a legitimate fac
 
 ---
 
-# Prize Payment (Split Payment)
+# Planned prize payment (split payment)
 
 Nodra calculates; the host executes; Nodra never touches the money.
 
@@ -252,29 +224,13 @@ propagate it during this build. Revisit as a separate, later task.
 
 # Rooms & Host Scoping
 
-Game rooms gain a `host_id`, populated only when the host is logged in (i.e., only
-when the room will involve a badge or an on-chain prize — see "Login" above). This is
-what the restricted-profile-visibility rule checks against: a user can see a winner's
-`wallet_evm` and per-event earnings only if they are that profile's owner, or the
-`host_id` of the room that earning came from.
-
-A room's payout chain, badge grants, and payment records are build-time schema
-decisions, not product decisions — they were intentionally left for implementation
-time rather than specified here in detail.
+Live rooms use `host_id` to identify the organizer. Keep host-only operations scoped to the corresponding room. See [Match history](MATCH_HISTORY_ARCHITECTURE.md) for account and guest result storage. The planned payout flow will need separate tracking for transfers initiated by the host.
 
 ---
 
-# Data Retention
+# Planned payout retention
 
-A host's room list, and the associated winner/payout lists (including rooms paid
-manually), are kept on the host's profile for a limited window, not indefinitely:
-
-- Default: 30 days.
-- VIP: 6 months.
-
-This needs a scheduled cleanup job, not just a UI that hides old data — the retention
-window is a real deletion policy, and it is one of the first concrete pieces of value
-tied to VIP status (see the product roadmap for the rest of the VIP perks).
+The proposed window for host payout records is 30 days for Free and 180 days for VIP. A scheduled cleanup job and its production configuration are still needed for this flow.
 
 ---
 
@@ -322,22 +278,13 @@ fact from ever becoming a data leak.
   debugging, exported rows from `profiles`. Test with throwaway values only, and never
   paste real query results into a file that gets committed.
 
-## Why RLS is the actual defense, not git
+## Database access rules
 
-Because the anon key is public, **anyone can send requests directly to the Supabase
-API using it**, without ever going through the Nodra UI. This isn't a hypothetical —
-it's the normal, expected way client-side apps talk to Supabase, and it's exactly why
-`profiles` has real RLS (see `account/supabase-setup.sql`) instead of being open like
-the game-room tables: `wallet_evm` and future per-event earnings data must stay
-inaccessible even to someone hitting the API directly with dev tools, using nothing
-but the same public key that ships in this repo. If a future table holds anything
-sensitive, it needs real RLS from the moment it's created — "no one will think to
-query it" is not a policy, and "the repo has some private folders" does not apply to
-data that already left the repo and lives in the database.
+A publishable key is part of the browser application. Enforce permissions at the database and Edge Function layers for every client request. The EVM address is intentionally exposed on the signed-in profile to help organizers send rewards. Profile writes remain owner-scoped, and sensitive fields and future payout records need dedicated access rules.
+
+See [Security rules](SECURITY_RULES.md) for the current grants and server-side checks.
 
 ---
-
-
 
 # Open Items (known, deliberately deferred, not forgotten)
 

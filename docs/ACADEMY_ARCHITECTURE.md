@@ -1,8 +1,8 @@
 # Nodra Academy Architecture
 
-Version: 2.1
+Version: 2.2
 Status: Stable
-Last Updated: August 2026
+Last Updated: December 2026
 
 ---
 
@@ -44,7 +44,7 @@ Every module should feel like another chapter of the same course instead of an i
 
 Consistency is more important than creativity.
 
-The Academy is also fully self-contained. It does not share assets, translations or JavaScript with the Nodra home page or with any other Nodra vertical (NDQuest, About, or future verticals). This is intentional: it must be possible to change the Academy without any risk of affecting NDQuest, About, Community, Labs, Tools or the Nodra home page, and vice versa.
+The Academy keeps its assets, translations and lesson scripts in its own directory. Account navigation and the Supabase badge service integrate it with the rest of Nodra.
 
 ---
 
@@ -55,7 +55,10 @@ The repository root contains one folder per Nodra vertical, plus the Nodra home 
 Repository root:
 
 academy/
-ndquest/ (games platform: quest-drop/, time-attack/, show-down/, tap-rush/, roulette/)
+ndquest/ (five games and tournament/)
+account/
+admin/
+supabase/
 about/
 community/ (future)
 labs/ (future)
@@ -66,7 +69,7 @@ index.html (Nodra home page)
 docs/
 README.md
 
-The Academy owns everything it needs inside its own folder. Current structure:
+The Academy maintains its own lesson files and static assets. Current structure:
 
 academy/
 academy/assets/
@@ -78,11 +81,14 @@ academy/02-wallets/
 
 No new top-level folders should be created inside academy/ unless explicitly requested.
 
-No files should be created for the Academy outside of academy/, and no Academy file should depend on a path outside of academy/.
+Keep Academy content and static assets inside `academy/`. Shared account links resolve to `account/`, and signed-in badge awards use the Academy Supabase client and its Edge Function.
 
 ---
 
 # Academy Modules
+
+- **Crypto A to Z** has ten modules, from Blockchain through Final Project. It includes Stablecoins and Security. Signed-in users earn one in-app badge per completed quiz. Final Project is the tenth badge.
+- **Your First Cryptos** has three modules on buying, wallets and P2P. Each has a quiz. This track has no module badge grants.
 
 Each module is an independent page.
 
@@ -134,7 +140,7 @@ These files are considered global to the Academy, and only to the Academy.
 
 Global Academy files must never be modified unless explicitly requested.
 
-Academy modules must reference these assets using paths relative to academy/, never reaching outside of academy/ (for example, never linking to a root-level assets/ folder).
+Academy modules reference lesson assets using paths relative to `academy/`.
 
 The Nodra home page and any other Nodra vertical (NDQuest, About, or future verticals) maintain their own separate assets/, and must never be referenced from inside academy/, and vice versa. A small amount of duplication (for example, variables.css existing both in academy/assets/ and in the root assets/) is expected and accepted, in exchange for each vertical being independently changeable.
 
@@ -332,7 +338,7 @@ Never merge two modules' translation files into one.
 
 # Quiz System
 
-Every module includes one quiz.
+Every module includes one quiz. The [Module template](MODULE_TEMPLATE.md) defines the two reference pages and badge behavior.
 
 The quiz must follow the same interaction pattern used throughout the Academy.
 

@@ -1,8 +1,8 @@
 # Nodra Badge & Prize Integrity Architecture
 
 Version: 1.0
-Status: Approved for build
-Last Updated: August 2026
+Status: In-app badges implemented. Result-based awards and on-chain minting are proposed.
+Last Updated: December 2026
 
 ---
 
@@ -104,32 +104,13 @@ quiz attempt.
 
 ---
 
-# Two badge issuance paths — they don't share the same trust problem
+# Badge issuance today
 
-This was a key clarification: not all badges come from the same place, and one of the
-two paths doesn't need the integrity chain above *at all*.
+- **Academy.** A quiz in the Crypto A to Z track triggers `academy-grant-module-badge` when the browser marks it complete. The function verifies a signed-in, non-anonymous account and an eligible module, then records the badge in `user_badges`. Quiz completion is reported by the browser. The three Your First Cryptos modules are outside this badge program.
+- **VIP badges.** A VIP can create a badge and grant it from the account page or issue a claim code. These flows use `vip-create-badge`, `vip-grant-badge`, `vip-create-badge-claim-code` and `claim-badge-code`.
+- **NDQuest.** Games can display featured profile badges. Show Down and Time Attack already compute scores in Edge Functions. Automatically awarding a badge for a match result is a separate feature.
 
-## Path 1 — Game-tied achievements ("Nodra" badges)
-
-Earned automatically by playing — "completed N quizzes," "won a match," etc. These
-*are* claims about game performance, so they need Tier 2 protection (host approval or
-server computation) before a mint voucher is issued. This is the path this whole
-document is about.
-
-## Path 2 — VIP-granted badges
-
-For things no automated system can verify by design: a community's weekly match,
-attending an event, visiting a booth. These are inherently a human vouching for
-something that happened in the physical or social world — there's no "result" to
-fake-detect in the first place. This path doesn't need Mechanism A or B; it needs
-**access control**, the same shape as the existing `admin-grant-vip` pattern: only a
-VIP account can call a `grant-badge`-style action, targeting a specific user, and it
-gets logged (same audit-log discipline as admin actions). No game data, no
-`match_history`, no server-computed score involved.
-
-Building Path 2 is materially simpler than Path 1 — it's an access-controlled mutation
-plus an audit trail, not a fraud-proofing problem. It can ship before Path 1's server
-computation work is done, since it doesn't depend on it.
+The mechanisms above describe the proposed protections for result-based awards. The current badges are stored in the app.
 
 ---
 
@@ -148,28 +129,16 @@ should be generous enough that normal dev/test iteration never trips it.
 - Tier 1 (no-stakes) play is untouched. No new friction for casual games.
 - The RLS hardening already shipped (host_id/user_id spoofing protection across the 4
   games) stays as-is — it's still correct and necessary, just not sufficient on its
-  own for stakes-attached results. It closes "pretend to be someone else." This doc
-  closes "lie about what happened to yourself."
+  own for stakes-attached results. It closes "pretend to be someone else." The proposed checks address result integrity before awarding a match badge.
 - Match History's public visibility (any logged-in user sees anyone's history) is
   unchanged — that was a deliberate product decision, unrelated to this integrity
   question.
 
 ---
 
-# Open Items (known, deliberately deferred, not forgotten)
+# Open Items
 
-- Mechanism B (server-side computation) not yet built for any of the 4 NDQuest games
-  or Academy. Academy has no backend at all yet — this is the prerequisite for Academy
-  badges specifically, not an enhancement.
-- Mechanism A (host approval gate) — reverted from the profile's History tab (wrong
-  home, see Mechanism A section above). Not yet built in the right place, which is
-  each game's own results screen, gated to badge-awarding context only. Waiting on
-  the broader game UI redesign so this isn't built twice. The DB side
-  (`host_confirmed_at` column + update policy) is already in place.
-- Path 2 (VIP-granted badges) access-control action not yet built.
-- Rate limiting on room creation — deferred per explicit instruction, revisit once
-  testing is less frequent.
-- The actual mint mechanism (signed voucher issuance + Avalanche contract) — still not
-  built, unchanged from `LOGIN_WALLET_ARCHITECTURE.md`'s original Open Items. Both
-  Mechanism A and B produce the *authorization* to mint; neither this doc nor
-  `MATCH_HISTORY_ARCHITECTURE.md` builds the mint itself.
+- Choose which match results qualify for an automatic badge and how they are verified.
+- If host approval is used, place it in the relevant game's results screen.
+- Decide whether to add room-creation rate limiting.
+- Implement signed vouchers and an Avalanche mint contract if on-chain badges move ahead.

@@ -18,7 +18,7 @@ Our goal is simple:
 
 A free learning platform designed to help anyone understand blockchain from the ground up.
 
-Current learning paths:
+**Crypto A to Z** has ten modules:
 
 - Blockchain
 - Wallets
@@ -27,9 +27,11 @@ Current learning paths:
 - DeFi
 - Lending
 - Yield
+- Stablecoins
 - Security
-- On-chain
-- Real World
+- Final Project
+
+**Your First Cryptos** has three modules on buying, wallets, and peer-to-peer trading.
 
 ### 🎮 NDQuest
 
@@ -42,6 +44,8 @@ Live games:
 - **Show Down** — everyone answers together live, speed rewards more points.
 - **Tap Rush** — race to a target, endless tapping, or team tug of war.
 - **Roulette** — gather names (import, QR/code, or paste a list), spin, draw a winner.
+
+NDQuest also includes **Tournament**, which manages knockout brackets and points-table leagues from results entered by the organizer.
 
 ### ℹ️ About
 
@@ -60,14 +64,17 @@ The public-facing page explaining Nodra's vision, roadmap and what's live across
 - [x] DeFi
 - [x] Lending
 - [x] Yield
+- [x] Stablecoins
 - [x] Security
-- [x] On-chain
-- [x] Real World
-- [x] NDQuest platform (5 games live)
+- [x] Final Project
+- [x] Your First Cryptos
+- [x] NDQuest (five games and Tournament)
 - [x] NDQuest white-label theming
-- [ ] Accounts (persistent login, cross-event progress)
-- [ ] Badges (achievements from modules and games)
-- [ ] Onchain (put badges onchain)
+- [x] Accounts (email/password and Google sign-in, profiles, and match history)
+- [x] In-app badges (Crypto A to Z, VIP grants, and claim codes)
+- [ ] Cross-event progression beyond match history and earned badges
+- [ ] Automatic game achievements based on match results
+- [ ] On-chain badge minting
 
 ---
 
@@ -87,16 +94,17 @@ MIT
 
 ## Documentation
 
-Before implementing new Academy modules, read:
+- Academy content: [Architecture](docs/ACADEMY_ARCHITECTURE.md), [Authoring guide](docs/CLAUDE_EXECUTOR.md), and [Module template](docs/MODULE_TEMPLATE.md).
+- NDQuest: [Architecture](docs/NDQUEST_ARCHITECTURE.md), [Quest Drop](ndquest/quest-drop/README.md), [Tournament](docs/TOURNAMENT_ARCHITECTURE.md), and [Match history](docs/MATCH_HISTORY_ARCHITECTURE.md).
+- Accounts and operations: [Login, wallet and payouts](docs/LOGIN_WALLET_ARCHITECTURE.md), [Badge integrity](docs/BADGE_INTEGRITY_ARCHITECTURE.md), [VIP tiers](docs/VIP_TIER_ARCHITECTURE.md), and [Admin](docs/ADMIN_ARCHITECTURE.md).
+- Shared rules: [Frontend conventions](docs/FRONTEND_CONVENTIONS.md) and [Security rules](docs/SECURITY_RULES.md).
 
-- docs/ACADEMY_ARCHITECTURE.md
-- docs/CLAUDE_EXECUTOR.md
-- docs/MODULE_TEMPLATE.md
+## Run locally
 
-Before touching the database, Edge Functions or rendering user data, read:
+From the repository root, serve the static files over HTTP:
 
-- docs/SECURITY_RULES.md
+```sh
+python3 -m http.server 3000
+```
 
-##
-
-python3 -m http.server 8000
+Open `http://localhost:3000/`. The static pages require no build. Account and live NDQuest features connect to the Supabase project configured by the site. For Google sign-in, the local callback URL needs to be allowed in that project's [Auth configuration](docs/LOGIN_WALLET_ARCHITECTURE.md#site-url-and-redirect-urls-supabase-authentication--url-configuration).
