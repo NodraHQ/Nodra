@@ -63,9 +63,9 @@
 
                     <div class="hero-stats">
                         <div class="stat-card"><strong data-i18n="earn.staking.hero.stat1.value">Beginner</strong><span data-i18n="earn.staking.hero.stat1.label">Difficulty</span></div>
-                        <div class="stat-card"><strong data-i18n="earn.staking.hero.stat2.value">15 min</strong><span data-i18n="earn.staking.hero.stat2.label">Duration</span></div>
+                        <div class="stat-card"><strong data-i18n="earn.staking.hero.stat2.value">20 min</strong><span data-i18n="earn.staking.hero.stat2.label">Duration</span></div>
                         <div class="stat-card"><strong data-i18n="earn.staking.hero.stat3.value">Reading + quiz</strong><span data-i18n="earn.staking.hero.stat3.label">Format</span></div>
-                        <div class="stat-card"><strong data-i18n="earn.staking.hero.stat4.value">7</strong><span data-i18n="earn.staking.hero.stat4.label">Sections</span></div>
+                        <div class="stat-card"><strong data-i18n="earn.staking.hero.stat4.value">8</strong><span data-i18n="earn.staking.hero.stat4.label">Sections</span></div>
                     </div>
 
                 </div>
@@ -101,6 +101,7 @@
                     <ol class="toc__list" id="tocList">
                         <li><a href="#introduction" data-i18n="earn.staking.toc.introduction">Introduction</a></li>
                         <li><a href="#example" data-i18n="earn.staking.toc.example">Worked example</a></li>
+                        <li><a href="#stablecoin-products" data-i18n="earn.staking.toc.stablecoin-products">When a platform calls USDC or USDT “staking”</a></li>
                         <li><a href="#risks" data-i18n="earn.staking.toc.risks">Before you start</a></li>
                         <li><a href="#walkthrough" data-i18n="earn.staking.toc.walkthrough">Step by step</a></li>
                         <li><a href="#summary" data-i18n="earn.staking.toc.summary">Summary</a></li>
@@ -116,24 +117,34 @@
             <section class="section lesson-section reveal" id="introduction">
                 <span class="tag" data-i18n="earn.staking.introduction.eyebrow">01. Introduction</span>
                 <h2 class="section-title" data-i18n="earn.staking.introduction.title">Introduction</h2>
-                <p class="section-description" data-i18n="earn.staking.introduction.body">In a proof-of-stake network, validators help confirm transactions and put tokens at risk under the network's rules. Some networks let you delegate tokens so a validator can use their staking weight without you running a validator. The protocol determines rewards and penalties. Read the rules of the specific network before comparing any rates.</p>
+                <p class="section-description" data-i18n="earn.staking.introduction.body">In proof of stake (PoS), validators help the network agree on which transactions belong on the blockchain. They put up the network's own token as a stake that can be penalized under its rules. On networks that support delegation, you can give a validator the voting weight of your stake without operating a validator yourself. The protocol sets how rewards are distributed. A validator may take a commission before you receive your share.</p>
             </section>
 
             <section class="section lesson-section reveal" id="example">
                 <span class="tag" data-i18n="earn.staking.example.eyebrow">02. Worked example</span>
                 <h2 class="section-title" data-i18n="earn.staking.example.title">Worked example</h2>
-                <p class="section-description" data-i18n="earn.staking.example.body">Suppose you delegate 100 tokens and the net reward rate remains equivalent to 5% per year. Over six months, a simple estimate is 2.5 tokens before any extra fees. If the token price falls from $10 to $8, those 102.5 tokens are worth $820, compared with $1,000 at the start. Rewards in tokens and return in money tell different stories.</p>
+                <p class="section-description" data-i18n="earn.staking.example.part1">Start with the deposit. You delegate 100 tokens. At US$10 each, your starting position is worth US$1,000.</p>
+                <p class="section-description" data-i18n="earn.staking.example.part2">Estimate the reward. Say the estimated annual reward is 5% after the validator's commission. If the rate stays the same for six months, that's half a year's reward: about 2.5 tokens. This example ignores compounding and extra network fees.</p>
+                <p class="section-description" data-i18n="earn.staking.example.part3">Add up the tokens. Now you have about 102.5 tokens. If the token still costs US$10, your position is worth US$1,025. If its price drops to US$8, those same 102.5 tokens are worth US$820.</p>
+                <p class="section-description" data-i18n="earn.staking.example.part4">Compare with holding. At US$8 per token, doing nothing would leave you with 100 tokens worth US$800. Staking added US$20 at the final price. Your position still lost US$180 compared with the starting US$1,000. In real life, also check the costs of entering, claiming and exiting.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="stablecoin-products">
+                <span class="tag" data-i18n="earn.staking.stablecoin-products.eyebrow">03. When a platform calls USDC or USDT “staking”</span>
+                <h2 class="section-title" data-i18n="earn.staking.stablecoin-products.title">When a platform calls USDC or USDT “staking”</h2>
+                <p class="section-description" data-i18n="earn.staking.stablecoin-products.part1">USDC and USDT are issued as stablecoins designed to track the US dollar. Depositing them into an offer labeled “staking” does not give them the same role as a blockchain's native PoS token. The platform might lend the coins, deploy them into another strategy or pay a promotion from its own budget. A lending app may call the same activity “Supply” or “Earn.” Read the product terms to find out what happens to the deposit and where the payout comes from.</p>
+                <p class="section-description" data-i18n="earn.staking.stablecoin-products.part2">For example, an offer displaying 6% per year on 1,000 USDC suggests about 5 USDC in one month if the rate stays constant, using simple interest. An offer with a promotional rate for the first month may pay less after that. Check who holds the funds, how often the rate can change, whether withdrawals can be delayed, which token pays the rewards and what happens if the stablecoin loses its peg.</p>
             </section>
 
             <section class="section lesson-section reveal" id="risks">
-                <span class="tag" data-i18n="earn.staking.risks.eyebrow">03. Before you start</span>
+                <span class="tag" data-i18n="earn.staking.risks.eyebrow">04. Before you start</span>
                 <h2 class="section-title" data-i18n="earn.staking.risks.title">Before you start</h2>
                 <p class="section-description" data-i18n="earn.staking.risks.p1">Check who controls the tokens. Native delegation, staking through a custodian and liquid staking have different rules. Custodial staking adds exposure to the provider. Liquid staking can add smart-contract risk and a receipt token whose price may diverge from the underlying asset.</p>
                 <p class="section-description" data-i18n="earn.staking.risks.p2">Read how rewards, validator commission and penalties work. Some networks penalize validator misconduct through slashing. Check whether penalties affect delegators and whether exiting requires a waiting period.</p>
             </section>
 
             <section class="section lesson-section reveal" id="walkthrough">
-                <span class="tag" data-i18n="earn.staking.walkthrough.eyebrow">04. Step by step</span>
+                <span class="tag" data-i18n="earn.staking.walkthrough.eyebrow">05. Step by step</span>
                 <h2 class="section-title" data-i18n="earn.staking.walkthrough.title">Step by step</h2>
                 <p class="section-description" data-i18n="earn.staking.walkthrough.intro">Use this walkthrough to recognize the key information on each screen. Button names and fees vary by platform and network.</p>
                 <h3 class="section-description step-title" data-i18n="earn.staking.step.1.title">1. Choose a validator</h3>
@@ -157,16 +168,23 @@
                     <div class="earn-screenshot-placeholder" data-i18n="earn.staking.step.3.placeholder">Screenshot pending</div>
                     <figcaption class="step-figure__cap" data-i18n="earn.staking.step.3.caption">Active position and unstaking preview showing the estimated wait or release date.</figcaption>
                 </figure>
+                <h3 class="section-description step-title" data-i18n="earn.staking.step.4.title">4. Read a stablecoin yield offer</h3>
+                <p class="section-description" data-i18n="earn.staking.step.4.body">Open a USDC or USDT offer and look for the source of its yield, withdrawal terms and any promotional conditions. Compare what the product actually does with the native delegation above.</p>
+                <figure class="card step-figure" data-screenshot="staking-04">
+                    <!-- Replace this placeholder with an actual screenshot using the step-shot class. -->
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.staking.step.4.placeholder">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.staking.step.4.caption">Stablecoin offer and product terms showing the yield source, rate conditions and withdrawal rules.</figcaption>
+                </figure>
             </section>
 
             <section class="section lesson-section reveal" id="summary">
-                <span class="tag" data-i18n="earn.staking.summary.eyebrow">05. Summary</span>
+                <span class="tag" data-i18n="earn.staking.summary.eyebrow">06. Summary</span>
                 <h2 class="section-title" data-i18n="earn.staking.summary.title">Summary</h2>
-                <p class="section-description" data-i18n="earn.staking.summary.body">Staking rewards are paid in tokens. Check the validator, fees and withdrawal rules, and account for changes in the token's market price.</p>
+                <p class="section-description" data-i18n="earn.staking.summary.body">In native staking, compare validator fees, reward estimates and withdrawal rules. Track both your token balance and its value in money. For stablecoin products, identify where the yield comes from and who controls your deposit.</p>
             </section>
 
             <section class="section lesson-section reveal" id="glossary">
-                <span class="tag" data-i18n="earn.staking.glossary.eyebrow">06. Glossary</span>
+                <span class="tag" data-i18n="earn.staking.glossary.eyebrow">07. Glossary</span>
                 <h2 class="section-title" data-i18n="earn.staking.glossary.title">Glossary</h2>
                 <dl class="glossary-list">
                 <div class="card glossary-list__item">
@@ -185,13 +203,17 @@
                 <dt data-i18n="earn.staking.glossary.4.term">Slashing</dt>
                 <dd data-i18n="earn.staking.glossary.4.definition">A protocol penalty that can take part of the stake for certain validator violations.</dd>
                 </div>
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.staking.glossary.5.term">Stablecoin</dt>
+                <dd data-i18n="earn.staking.glossary.5.definition">A token designed to track a reference value such as the US dollar.</dd>
+                </div>
                 </dl>
             </section>
 
             <section class="section lesson-section reveal" id="quiz">
-                <span class="tag" data-i18n="earn.staking.quiz.eyebrow">07. Quiz</span>
+                <span class="tag" data-i18n="earn.staking.quiz.eyebrow">08. Quiz</span>
                 <h2 class="section-title" data-i18n="earn.staking.quiz.title">Quiz</h2>
-                <p class="section-description" data-i18n="earn.staking.quiz.intro">Check what you learned with three practice questions.</p>
+                <p class="section-description" data-i18n="earn.staking.quiz.intro">Check what you learned with five practice questions.</p>
                 <div class="quiz-list" id="quizList">
                 <div class="card quiz-item" data-quiz-item>
                 <h3 class="quiz-item__question" id="staking-q1" data-i18n="earn.staking.quiz.q1">1. What produces staking rewards?</h3>
@@ -226,12 +248,34 @@
                 <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.staking.quiz.correct">Correct.</p>
                 <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.staking.quiz.q3.incorrect">Review <a href="#walkthrough">Step by step</a>.</p>
                 </div>
+                <div class="card quiz-item" data-quiz-item>
+                <h3 class="quiz-item__question" id="staking-q4" data-i18n="earn.staking.quiz.q4">4. If 102.5 tokens are worth US$820 after you started with US$1,000, what happened?</h3>
+                <div class="quiz-item__options" role="group" aria-labelledby="staking-q4">
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q4.option1">A. You gained in both tokens and dollars</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q4.option2">B. Staking lowered the reward to zero</button>
+                <button type="button" class="quiz-option" data-correct="true" data-i18n="earn.staking.quiz.q4.option3">C. You gained tokens and your position lost US$180 in value</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q4.option4">D. You lost 2.5 tokens due to commission</button>
+                </div>
+                <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.staking.quiz.correct">Correct.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.staking.quiz.q4.incorrect">Review <a href="#example">Worked example</a>.</p>
+                </div>
+                <div class="card quiz-item" data-quiz-item>
+                <h3 class="quiz-item__question" id="staking-q5" data-i18n="earn.staking.quiz.q5">5. What tells you whether a USDC offer is native PoS staking or another yield product?</h3>
+                <div class="quiz-item__options" role="group" aria-labelledby="staking-q5">
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q5.option1">A. The size of the APY alone</button>
+                <button type="button" class="quiz-option" data-correct="true" data-i18n="earn.staking.quiz.q5.option2">B. How the product uses the deposit and where the yield comes from</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q5.option3">C. Whether you accessed it on a phone</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.staking.quiz.q5.option4">D. Whether the button says Stake</button>
+                </div>
+                <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.staking.quiz.correct">Correct.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.staking.quiz.q5.incorrect">Review <a href="#stablecoin-products">When a platform calls USDC or USDT “staking”</a>.</p>
+                </div>
                 <div class="card quiz-summary" id="quizSummary" hidden>
                 <p class="quiz-summary__text">
                 <span data-i18n="earn.staking.quiz.summaryPrefix">You got</span>
                 <strong class="quiz-summary__score" id="quizScore">0</strong>
                 <span data-i18n="earn.staking.quiz.summaryMiddle">out of</span>
-                <strong class="quiz-summary__score" id="quizTotal">3</strong>
+                <strong class="quiz-summary__score" id="quizTotal">5</strong>
                 <span data-i18n="earn.staking.quiz.summarySuffix">questions right.</span>
                 </p>
                 <button type="button" class="btn btn-secondary" id="quizResetBtn" data-i18n="earn.staking.quiz.reset">Try again</button>

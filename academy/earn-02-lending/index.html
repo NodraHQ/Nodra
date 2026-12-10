@@ -63,9 +63,9 @@
 
                     <div class="hero-stats">
                         <div class="stat-card"><strong data-i18n="earn.lending.hero.stat1.value">Beginner</strong><span data-i18n="earn.lending.hero.stat1.label">Difficulty</span></div>
-                        <div class="stat-card"><strong data-i18n="earn.lending.hero.stat2.value">15 min</strong><span data-i18n="earn.lending.hero.stat2.label">Duration</span></div>
+                        <div class="stat-card"><strong data-i18n="earn.lending.hero.stat2.value">20 min</strong><span data-i18n="earn.lending.hero.stat2.label">Duration</span></div>
                         <div class="stat-card"><strong data-i18n="earn.lending.hero.stat3.value">Reading + quiz</strong><span data-i18n="earn.lending.hero.stat3.label">Format</span></div>
-                        <div class="stat-card"><strong data-i18n="earn.lending.hero.stat4.value">7</strong><span data-i18n="earn.lending.hero.stat4.label">Sections</span></div>
+                        <div class="stat-card"><strong data-i18n="earn.lending.hero.stat4.value">9</strong><span data-i18n="earn.lending.hero.stat4.label">Sections</span></div>
                     </div>
 
                 </div>
@@ -101,6 +101,8 @@
                     <ol class="toc__list" id="tocList">
                         <li><a href="#introduction" data-i18n="earn.lending.toc.introduction">Introduction</a></li>
                         <li><a href="#example" data-i18n="earn.lending.toc.example">Worked example</a></li>
+                        <li><a href="#hedge" data-i18n="earn.lending.toc.hedge">Borrowing for liquidity and hedging</a></li>
+                        <li><a href="#looping" data-i18n="earn.lending.toc.looping">Looping and leverage</a></li>
                         <li><a href="#risks" data-i18n="earn.lending.toc.risks">Before you start</a></li>
                         <li><a href="#walkthrough" data-i18n="earn.lending.toc.walkthrough">Step by step</a></li>
                         <li><a href="#summary" data-i18n="earn.lending.toc.summary">Summary</a></li>
@@ -116,24 +118,40 @@
             <section class="section lesson-section reveal" id="introduction">
                 <span class="tag" data-i18n="earn.lending.introduction.eyebrow">01. Introduction</span>
                 <h2 class="section-title" data-i18n="earn.lending.introduction.title">Introduction</h2>
-                <p class="section-description" data-i18n="earn.lending.introduction.body">To supply an asset in a DeFi lending market, you deposit it into a smart contract from which borrowers can borrow. What you earn comes mainly from borrower interest after protocol deductions. Some markets also offer temporary token incentives. Supply rates typically change with utilization, the share of available supply that has been borrowed.</p>
+                <p class="section-description" data-i18n="earn.lending.introduction.body">A lending market has two sides. A supplier puts assets into the market. A borrower takes assets out and owes them back with interest. In many DeFi markets, borrowers post collateral worth more than the debt, and a smart contract applies the borrowing and liquidation rules. Most supplier interest comes from borrower payments after protocol deductions. When a larger share of the market is borrowed, rates often rise. Incentives can temporarily add to the displayed supply rate.</p>
             </section>
 
             <section class="section lesson-section reveal" id="example">
                 <span class="tag" data-i18n="earn.lending.example.eyebrow">02. Worked example</span>
                 <h2 class="section-title" data-i18n="earn.lending.example.title">Worked example</h2>
-                <p class="section-description" data-i18n="earn.lending.example.body">Suppose you supply 1,000 USDC at an illustrative annualized rate of 4%. If that rate stayed constant for three months, simple interest would be about 10 USDC before fees. If most of the market's assets are currently borrowed, you may be able to withdraw only part of your position until more liquidity becomes available.</p>
+                <p class="section-description" data-i18n="earn.lending.example.part1">On the supply side, deposit 1,000 USDC at an illustrative annual rate of 4%. At a constant rate for three months, that's about 10 USDC using simple interest, before fees. If almost all the USDC in the market is on loan, part of your balance may be unavailable until liquidity returns.</p>
+                <p class="section-description" data-i18n="earn.lending.example.part2">On the borrow side, imagine you have 1 ETH worth US$2,000 and want 600 USDC to cover an expense or use elsewhere. If the market allows it, you can post the ETH as collateral and borrow 600 USDC. You still have exposure to ETH, including any decline in its price. The ETH is pledged to the loan, and you owe 600 USDC plus interest.</p>
+                <p class="section-description" data-i18n="earn.lending.example.part3">If ETH falls to US$1,000 and 1 USDC is still worth US$1, a US$600 debt goes from 30% to 60% of the collateral's value before interest. As that ratio approaches the market's liquidation threshold, your position becomes more vulnerable. If you use the borrowed funds elsewhere, you still need a way to repay the loan when you want to recover the collateral.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="hedge">
+                <span class="tag" data-i18n="earn.lending.hedge.eyebrow">03. Borrowing for liquidity and hedging</span>
+                <h2 class="section-title" data-i18n="earn.lending.hedge.title">Borrowing for liquidity and hedging</h2>
+                <p class="section-description" data-i18n="earn.lending.hedge.part1">Borrowing USDC against ETH gives you spendable funds while keeping exposure to ETH. A hedge has a different goal: a position that tends to gain when the asset you hold falls. Borrowing ETH and selling it can create that offset. You eventually need to buy or obtain ETH to repay the loan, so a drop in its price makes repayment cheaper and a rise makes it more expensive, all else equal.</p>
+                <p class="section-description" data-i18n="earn.lending.hedge.part2">For example, borrowing and selling 0.25 ETH at US$2,000 per ETH brings in US$500. At US$1,600, buying 0.25 ETH back costs US$400, a US$100 difference before fees and interest. That can partially offset the price drop on ETH you hold separately. If ETH rises to US$2,400, the same buyback costs US$600, a US$100 loss before costs. The loan also needs collateral and can be liquidated. The size and terms of the borrow determine how much protection it offers.</p>
+            </section>
+
+            <section class="section lesson-section reveal" id="looping">
+                <span class="tag" data-i18n="earn.lending.looping.eyebrow">04. Looping and leverage</span>
+                <h2 class="section-title" data-i18n="earn.lending.looping.title">Looping and leverage</h2>
+                <p class="section-description" data-i18n="earn.lending.looping.part1">A loop starts when you supply an asset, borrow against it, use what you borrowed to buy more collateral and deposit that collateral again. That last deposit may allow a new borrow. Each repetition makes the position larger while adding debt, fees and interest. Unwinding it may require repaying part of the debt before withdrawing collateral to sell.</p>
+                <p class="section-description" data-i18n="earn.lending.looping.part2">For one loop, post US$1,000 of ETH, borrow 400 USDC and use it to buy and deposit another US$400 of ETH. You now have US$1,400 of exposure to ETH and about US$400 of debt, assuming USDC is worth US$1. Your starting equity is still US$1,000 before costs. If ETH falls 25%, the collateral is worth US$1,050, with US$400 still owed before interest. That leaves US$650 of equity. Holding only the original ETH would leave US$750. A larger decline could trigger liquidation depending on the market's threshold. Interest and fees also reduce your result.</p>
             </section>
 
             <section class="section lesson-section reveal" id="risks">
-                <span class="tag" data-i18n="earn.lending.risks.eyebrow">03. Before you start</span>
+                <span class="tag" data-i18n="earn.lending.risks.eyebrow">05. Before you start</span>
                 <h2 class="section-title" data-i18n="earn.lending.risks.title">Before you start</h2>
                 <p class="section-description" data-i18n="earn.lending.risks.p1">Borrowers usually pledge collateral. If its value drops too far relative to their debt, the protocol can liquidate part of the collateral to repay the loan. A position used only to supply assets has no borrowing debt of its own. Borrowing against that supply changes your risk.</p>
                 <p class="section-description" data-i18n="earn.lending.risks.p2">Collateral and liquidation help manage default risk. Suppliers still face smart-contract failures, price-feed errors, bad debt, limited withdrawal liquidity and the possibility that an asset such as a stablecoin loses its peg.</p>
             </section>
 
             <section class="section lesson-section reveal" id="walkthrough">
-                <span class="tag" data-i18n="earn.lending.walkthrough.eyebrow">04. Step by step</span>
+                <span class="tag" data-i18n="earn.lending.walkthrough.eyebrow">06. Step by step</span>
                 <h2 class="section-title" data-i18n="earn.lending.walkthrough.title">Step by step</h2>
                 <p class="section-description" data-i18n="earn.lending.walkthrough.intro">Use this walkthrough to recognize the key information on each screen. Button names and fees vary by platform and network.</p>
                 <h3 class="section-description step-title" data-i18n="earn.lending.step.1.title">1. Read the market</h3>
@@ -157,16 +175,30 @@
                     <div class="earn-screenshot-placeholder" data-i18n="earn.lending.step.3.placeholder">Screenshot pending</div>
                     <figcaption class="step-figure__cap" data-i18n="earn.lending.step.3.caption">Supplied position and withdrawal preview showing the available amount.</figcaption>
                 </figure>
+                <h3 class="section-description step-title" data-i18n="earn.lending.step.4.title">4. Preview the loan and monitor the debt</h3>
+                <p class="section-description" data-i18n="earn.lending.step.4.body">Use the borrow preview to check the collateral, amount, borrow rate and liquidation threshold or risk indicator. After borrowing, the debt panel is where you check accrued interest, changes in risk and the repayment option.</p>
+                <figure class="card step-figure" data-screenshot="lending-04">
+                    <!-- Replace this placeholder with an actual screenshot using the step-shot class. -->
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.lending.step.4.placeholder">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.lending.step.4.caption">Borrow preview and debt dashboard with collateral, borrow rate and liquidation risk indicator.</figcaption>
+                </figure>
+                <h3 class="section-description step-title" data-i18n="earn.lending.step.5.title">5. Follow both sides of a loop</h3>
+                <p class="section-description" data-i18n="earn.lending.step.5.body">Compare a supplied position before the loop with the result after one round in a simulator or demo. Read the total deposited assets, debt and risk indicator side by side. Check the repayment preview to see what must be returned before closing the position.</p>
+                <figure class="card step-figure" data-screenshot="lending-05">
+                    <!-- Replace this placeholder with an actual screenshot using the step-shot class. -->
+                    <div class="earn-screenshot-placeholder" data-i18n="earn.lending.step.5.placeholder">Screenshot pending</div>
+                    <figcaption class="step-figure__cap" data-i18n="earn.lending.step.5.caption">Simulation of a supplied position before and after one loop, showing supply, debt and liquidation risk.</figcaption>
+                </figure>
             </section>
 
             <section class="section lesson-section reveal" id="summary">
-                <span class="tag" data-i18n="earn.lending.summary.eyebrow">05. Summary</span>
+                <span class="tag" data-i18n="earn.lending.summary.eyebrow">07. Summary</span>
                 <h2 class="section-title" data-i18n="earn.lending.summary.title">Summary</h2>
-                <p class="section-description" data-i18n="earn.lending.summary.body">Supply rates vary with the lending market. Look at available liquidity before depositing and distinguish supplying from borrowing against your deposit.</p>
+                <p class="section-description" data-i18n="earn.lending.summary.body">Suppliers earn a market-dependent rate. Borrowers owe principal plus interest and can lose collateral to liquidation. Borrowing for liquidity, hedging and looping have different goals. Compare the debt, interest and price risk in each case.</p>
             </section>
 
             <section class="section lesson-section reveal" id="glossary">
-                <span class="tag" data-i18n="earn.lending.glossary.eyebrow">06. Glossary</span>
+                <span class="tag" data-i18n="earn.lending.glossary.eyebrow">08. Glossary</span>
                 <h2 class="section-title" data-i18n="earn.lending.glossary.title">Glossary</h2>
                 <dl class="glossary-list">
                 <div class="card glossary-list__item">
@@ -185,13 +217,21 @@
                 <dt data-i18n="earn.lending.glossary.4.term">Liquidation</dt>
                 <dd data-i18n="earn.lending.glossary.4.definition">Use of collateral to repay debt when a position breaches the market's risk limit.</dd>
                 </div>
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.lending.glossary.5.term">Hedge</dt>
+                <dd data-i18n="earn.lending.glossary.5.definition">A position intended to offset part of a loss elsewhere.</dd>
+                </div>
+                <div class="card glossary-list__item">
+                <dt data-i18n="earn.lending.glossary.6.term">Looping</dt>
+                <dd data-i18n="earn.lending.glossary.6.definition">Using borrowed funds to add more collateral and repeat the cycle.</dd>
+                </div>
                 </dl>
             </section>
 
             <section class="section lesson-section reveal" id="quiz">
-                <span class="tag" data-i18n="earn.lending.quiz.eyebrow">07. Quiz</span>
+                <span class="tag" data-i18n="earn.lending.quiz.eyebrow">09. Quiz</span>
                 <h2 class="section-title" data-i18n="earn.lending.quiz.title">Quiz</h2>
-                <p class="section-description" data-i18n="earn.lending.quiz.intro">Check what you learned with three practice questions.</p>
+                <p class="section-description" data-i18n="earn.lending.quiz.intro">Check what you learned with five practice questions.</p>
                 <div class="quiz-list" id="quizList">
                 <div class="card quiz-item" data-quiz-item>
                 <h3 class="quiz-item__question" id="lending-q1" data-i18n="earn.lending.quiz.q1">1. What is the main source of interest for suppliers?</h3>
@@ -226,12 +266,34 @@
                 <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.lending.quiz.correct">Correct.</p>
                 <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.lending.quiz.q3.incorrect">Review <a href="#example">Worked example</a>.</p>
                 </div>
+                <div class="card quiz-item" data-quiz-item>
+                <h3 class="quiz-item__question" id="lending-q4" data-i18n="earn.lending.quiz.q4">4. Which position can partially offset a fall in ETH that you already hold?</h3>
+                <div class="quiz-item__options" role="group" aria-labelledby="lending-q4">
+                <button type="button" class="quiz-option" data-correct="true" data-i18n="earn.lending.quiz.q4.option1">A. Borrowing ETH and selling it, then buying it back later to repay</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q4.option2">B. Borrowing USDC against ETH and holding the USDC</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q4.option3">C. Buying more ETH with borrowed USDC</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q4.option4">D. Supplying ETH and keeping all other positions unchanged</button>
+                </div>
+                <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.lending.quiz.correct">Correct.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.lending.quiz.q4.incorrect">Review <a href="#hedge">Borrowing for liquidity and hedging</a>.</p>
+                </div>
+                <div class="card quiz-item" data-quiz-item>
+                <h3 class="quiz-item__question" id="lending-q5" data-i18n="earn.lending.quiz.q5">5. After posting US$1,000 in ETH, borrowing US$400 and depositing US$400 more in ETH, how much exposure and debt do you have before costs?</h3>
+                <div class="quiz-item__options" role="group" aria-labelledby="lending-q5">
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q5.option1">A. US$1,000 of ETH exposure and US$400 of debt</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q5.option2">B. US$1,400 of ETH exposure and zero debt</button>
+                <button type="button" class="quiz-option" data-correct="false" data-i18n="earn.lending.quiz.q5.option3">C. US$600 of ETH exposure and US$400 of debt</button>
+                <button type="button" class="quiz-option" data-correct="true" data-i18n="earn.lending.quiz.q5.option4">D. US$1,400 of ETH exposure and US$400 of debt</button>
+                </div>
+                <p class="quiz-item__feedback quiz-item__feedback--correct" hidden data-i18n="earn.lending.quiz.correct">Correct.</p>
+                <p class="quiz-item__feedback quiz-item__feedback--incorrect" hidden data-i18n="earn.lending.quiz.q5.incorrect">Review <a href="#looping">Looping and leverage</a>.</p>
+                </div>
                 <div class="card quiz-summary" id="quizSummary" hidden>
                 <p class="quiz-summary__text">
                 <span data-i18n="earn.lending.quiz.summaryPrefix">You got</span>
                 <strong class="quiz-summary__score" id="quizScore">0</strong>
                 <span data-i18n="earn.lending.quiz.summaryMiddle">out of</span>
-                <strong class="quiz-summary__score" id="quizTotal">3</strong>
+                <strong class="quiz-summary__score" id="quizTotal">5</strong>
                 <span data-i18n="earn.lending.quiz.summarySuffix">questions right.</span>
                 </p>
                 <button type="button" class="btn btn-secondary" id="quizResetBtn" data-i18n="earn.lending.quiz.reset">Try again</button>
