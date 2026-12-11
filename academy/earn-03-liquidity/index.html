@@ -102,6 +102,7 @@
                     <ol class="toc__list" id="tocList">
                         <li><a href="#introduction" data-i18n="earn.liquidity.toc.introduction">Introduction</a></li>
                         <li><a href="#example" data-i18n="earn.liquidity.toc.example">Worked example</a></li>
+                        <li><a href="#impermanent-loss" data-i18n="earn.liquidity.toc.il">Impermanent loss (IL)</a></li>
                         <li><a href="#weights" data-i18n="earn.liquidity.toc.weights">Pool weights: 50/50 and 80/20</a></li>
                         <li><a href="#ranges-and-bins" data-i18n="earn.liquidity.toc.ranges-and-bins">Price ranges and bins</a></li>
                         <li><a href="#risks" data-i18n="earn.liquidity.toc.risks">Before you start</a></li>
@@ -156,13 +157,21 @@
                 </tr>
                 </tbody>
                 </table>
-                <p class="section-description" data-i18n="earn.liquidity.example.part4">Both paths started at 4,000 USDC and gained value. The pool ended 343.15 USDC below the wallet, a gap of 5.72% relative to the 6,000 USDC you would have by holding. That gap from the price change is impermanent loss (IL). Swap fees you earn may cover part or all of it.</p>
-                <h3 class="section-description step-title" data-i18n="earn.liquidity.example.fees.title">Add fees and costs to the comparison</h3>
-                <p class="section-description" data-i18n="earn.liquidity.example.fees.body">Now add fees to the pool result. If you earned 400 USDC in swap fees and spent 25 USDC to enter and exit, the final balance would be 6,031.85 USDC. That is 31.85 USDC above keeping the tokens in your wallet. With only 100 USDC in swap fees and the same costs, the final balance would be 5,731.85 USDC. These are example amounts.</p>
+                <p class="section-description"><a href="#impermanent-loss" data-i18n="earn.liquidity.example.part4">See how to calculate impermanent loss from these results.</a></p>
+            </section>
+
+            <section class="section lesson-section" id="impermanent-loss">
+                <span class="tag" data-i18n="earn.liquidity.il.eyebrow">03. Impermanent loss</span>
+                <h2 class="section-title" data-i18n="earn.liquidity.il.title">Impermanent loss (IL)</h2>
+                <p class="section-description" data-i18n="earn.liquidity.il.measure">Impermanent loss measures how much less your pool position is worth because the relative price of the tokens changed, compared with keeping the original quantities in your wallet. The comparison uses the same moment and prices for both paths, before fees. In the example, subtract 5,656.85 USDC in the pool from 6,000 USDC in the wallet. The gap is 343.15 USDC. Divide it by the wallet value to get 5.72%. The pool was worth more than it was at the start and still came out behind holding.</p>
+                <h3 class="section-description step-title" data-i18n="earn.liquidity.il.why.title">Why the gap can change</h3>
+                <p class="section-description" data-i18n="earn.liquidity.il.why.body">The gap can grow whether ETH rises or falls. In the simple pool above, if ETH returns to 2,000 USDC and trades bring the pool price back there, the gap goes back to zero before fees. That possibility is why it is called impermanent. If you close your position while there is a gap, you withdraw the token quantities you hold at that moment. That is the point at which you compare the two results.</p>
+                <h3 class="section-description step-title" data-i18n="earn.liquidity.il.fees.title">How fees affect the final result</h3>
+                <p class="section-description" data-i18n="earn.liquidity.il.fees.body">Compare the net result by adding the swap fees you earned and subtracting the costs to enter and exit. In the example, start at 5,656.85 USDC, add 400 USDC in earned fees and subtract 25 USDC in costs. That leaves 6,031.85 USDC, or 31.85 USDC more than holding. With only 100 USDC in earned fees and the same costs, the final value would be 5,731.85 USDC, still below the wallet. Both fee amounts are illustrative.</p>
             </section>
 
             <section class="section lesson-section reveal" id="weights">
-                <span class="tag" data-i18n="earn.liquidity.weights.eyebrow">03. Pool weights: 50/50 and 80/20</span>
+                <span class="tag" data-i18n="earn.liquidity.weights.eyebrow">04. Pool weights: 50/50 and 80/20</span>
                 <h2 class="section-title" data-i18n="earn.liquidity.weights.title">Pool weights: 50/50 and 80/20</h2>
                 <p class="section-description" data-i18n="earn.liquidity.weights.part1">A pool’s weights tell you how a proportional deposit splits between tokens by value. In a 50/50 pool, half of the deposit value goes into each token. In an 80/20 ETH/USDC pool, 80% goes into ETH and 20% into USDC. The table uses the same total in both pools: 1,000 USDC, with each ETH costing 2,000 USDC.</p>
                 <table class="guide-comparison">
@@ -189,7 +198,7 @@
             </section>
 
             <section class="section lesson-section reveal" id="ranges-and-bins">
-                <span class="tag" data-i18n="earn.liquidity.ranges-and-bins.eyebrow">04. Price ranges and bins</span>
+                <span class="tag" data-i18n="earn.liquidity.ranges-and-bins.eyebrow">05. Price ranges and bins</span>
                 <h2 class="section-title" data-i18n="earn.liquidity.ranges-and-bins.title">Price ranges and bins</h2>
                 <p class="section-description" data-i18n="earn.liquidity.ranges-and-bins.part1">With concentrated liquidity, you choose which prices your deposit can serve. For an ETH/USDC position from 1,800 to 2,200 USDC, your deposit can serve swaps while the pool price is inside that range. As buyers take ETH and pay USDC, your position shifts toward USDC. If the price goes above 2,200, this position holds only USDC and stops earning new swap fees until the price returns.</p>
                 <table class="guide-comparison">
@@ -238,9 +247,8 @@
             </section>
 
             <section class="section lesson-section reveal" id="risks">
-                <span class="tag" data-i18n="earn.liquidity.risks.eyebrow">05. Before you start</span>
+                <span class="tag" data-i18n="earn.liquidity.risks.eyebrow">06. Before you start</span>
                 <h2 class="section-title" data-i18n="earn.liquidity.risks.title">Before you start</h2>
-                <p class="section-description" data-i18n="earn.liquidity.risks.p1">Impermanent loss measures the gap relative to holding due to changes in the price ratio. It can shrink if prices converge again. When you withdraw, you take the assets in the pool's current proportions. Fees can offset some of the gap, and they vary with trading volume and your share.</p>
                 <p class="section-description" data-i18n="earn.liquidity.risks.p2">Concentrated liquidity adds a price range. A position outside its range typically stops earning trading fees and can end up entirely in one of the two assets. Check contract risk, the assets' quality and the network cost of opening and closing the position.</p>
                 <h3 class="section-description step-title" data-i18n="earn.liquidity.risks.check.title">Read the position before confirming</h3>
                 <p class="section-description" data-i18n="earn.liquidity.risks.check.body">Check the network and both token addresses, especially when names are similar. Then check the fee tier, required token amounts and minimum amounts after price movement. If you choose a range, check the current price and where the upper and lower bounds sit. Read the wallet approval and compare network fees with the expected size of the position.</p>
@@ -248,7 +256,7 @@
             </section>
 
             <section class="section lesson-section" id="walkthrough">
-                <span class="tag" data-i18n="earn.liquidity.walkthrough.eyebrow">06. Step by step</span>
+                <span class="tag" data-i18n="earn.liquidity.walkthrough.eyebrow">07. Step by step</span>
                 <h2 class="section-title" data-i18n="earn.liquidity.walkthrough.title">Step by step</h2>
                 <p class="section-description" data-i18n="earn.liquidity.walkthrough.intro">Use this walkthrough to recognize the key information on each screen. Button names and fees vary by platform and network.</p>
                 <div class="guide-flow-grid">
@@ -339,13 +347,13 @@
             </section>
 
             <section class="section lesson-section reveal" id="summary">
-                <span class="tag" data-i18n="earn.liquidity.summary.eyebrow">07. Summary</span>
+                <span class="tag" data-i18n="earn.liquidity.summary.eyebrow">08. Summary</span>
                 <h2 class="section-title" data-i18n="earn.liquidity.summary.title">Summary</h2>
                 <p class="section-description" data-i18n="earn.liquidity.summary.body">Compare your position with holding the same starting token mix. Pool weights shape that mix, and price ranges or bins determine where your liquidity is active. Fees can offset some or all of the impermanent loss, depending on trading activity and your position.</p>
             </section>
 
             <section class="section lesson-section reveal" id="glossary">
-                <span class="tag" data-i18n="earn.liquidity.glossary.eyebrow">08. Glossary</span>
+                <span class="tag" data-i18n="earn.liquidity.glossary.eyebrow">09. Glossary</span>
                 <h2 class="section-title" data-i18n="earn.liquidity.glossary.title">Glossary</h2>
                 <dl class="glossary-list">
                 <div class="card glossary-list__item">
@@ -376,7 +384,7 @@
             </section>
 
             <section class="section lesson-section reveal" id="quiz">
-                <span class="tag" data-i18n="earn.liquidity.quiz.eyebrow">09. Quiz</span>
+                <span class="tag" data-i18n="earn.liquidity.quiz.eyebrow">10. Quiz</span>
                 <h2 class="section-title" data-i18n="earn.liquidity.quiz.title">Quiz</h2>
                 <p class="section-description" data-i18n="earn.liquidity.quiz.intro">Check what you learned with six practice questions.</p>
                 <div class="quiz-list" id="quizList">
@@ -491,7 +499,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
 <script defer src="../assets/js/supabase-client.js"></script>
 <script defer src="../assets/js/navAuth.js" data-account-url="../../account/index.html"></script>
-<script defer src="../assets/js/translations.js?v=liquidity-guide-6"></script>
+<script defer src="../assets/js/translations.js?v=liquidity-guide-7"></script>
 <script defer src="../assets/js/academy.js"></script>
 <script defer src="../assets/js/buying-crypto.js"></script>
 </body>
