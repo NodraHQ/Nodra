@@ -25,3 +25,7 @@ the top of that level" pattern used elsewhere on the web — nothing exotic, jus
 applied consistently.
 
 Examples in the current code include the Academy and About landing pages, Time Attack's player screen, and the Show Down, Roulette and Tournament host pages. When touching another page, check that its logo points to the landing page for the appropriate level.
+
+## Nodra home appearance
+
+The root home page uses Nodra's dark palette. The navigation includes a Portuguese and English language switch.

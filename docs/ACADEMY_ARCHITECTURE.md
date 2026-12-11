@@ -128,6 +128,8 @@ Academy modules reference lesson assets using paths relative to `academy/`.
 
 The three earning guides share `academy/assets/css/defi-guide.css` for process maps and comparison tables. Each module stores its walkthrough images in an `img/` folder beside its page.
 
+The three walkthrough sections render directly, so opening a lesson at `#walkthrough` works independently of the scroll animation. The Lending guide compares the value of holding ETH with a one-loop position after a 25% rise or fall, before interest and fees.
+
 The Nodra home page and any other Nodra vertical (NDQuest, About, or future verticals) maintain their own separate assets/, and must never be referenced from inside academy/, and vice versa. A small amount of duplication (for example, variables.css existing both in academy/assets/ and in the root assets/) is expected and accepted, in exchange for each vertical being independently changeable.
 
 ---

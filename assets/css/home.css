@@ -1,16 +1,6 @@
 /* ==========================================================================
    HOME.CSS
    Styles specific to the Nodra ecosystem Home (/).
-
-   Two themes now, toggled by a button in the navbar (persisted via
-   localStorage, see home.js): dark (Nodra's standard colors,
-   default) and light (the warm cream-paper look, opt-in via
-   [data-theme="light"] on <html>). Everything below is written
-   dark-first; the light overrides sit in one block at the end so
-   the two never interleave and drift out of sync.
-
-   The logo's blue square is brand, not theme - it never changes
-   color in either mode (reported live: "não pode ficar amarelo").
    ========================================================================== */
 
 :root{
@@ -152,16 +142,10 @@
 }
 
 /* ==========================================================================
-   THEME TOGGLE BUTTON — sun/moon switch in the navbar
+   LANGUAGE TOGGLE
    ========================================================================== */
 
-.toggle-group{
-    display:flex;
-    align-items:center;
-    gap:6px;
-}
-
-.theme-toggle{
+#lang-toggle{
     display:flex;
     align-items:center;
     justify-content:center;
@@ -172,15 +156,11 @@
     background:none;
     color:var(--home-ink);
     cursor:pointer;
-    font-size:16px;
-}
-
-#lang-toggle{
     font-size:12px;
     font-weight:700;
 }
 
-.theme-toggle:hover{
+#lang-toggle:hover{
     border-color:var(--home-accent);
 }
 
@@ -198,100 +178,8 @@
         grid-template-columns:1fr;
     }
 
-    .theme-toggle{
+    #lang-toggle{
         width:32px;
         height:32px;
-        font-size:14px;
     }
-}
-
-/* ==========================================================================
-   LIGHT THEME — opt-in via [data-theme="light"] on <html>, toggled
-   by the button above. Warm cream-paper canvas, ink black text,
-   and hairline borders. The logo's blue square is excluded on purpose - it is
-   brand, not theme, and never turns yellow.
-   ========================================================================== */
-
-html[data-theme="light"] body{
-    background:#f8f5ed;
-    color:#000000;
-}
-
-html[data-theme="light"] .navbar{
-    background:#f8f5ed;
-    border-bottom:1px solid #000000;
-}
-
-html[data-theme="light"] .navbar .logo-text,
-html[data-theme="light"] .nav-links a{
-    color:#000000;
-}
-
-/* Username/login chip - o bug real que fazia o nome sumir: usava
-   var(--text) (quase branco, pensado pro fundo escuro), invisível
-   em cima do creme. Corrigido só aqui dentro do tema claro. */
-html[data-theme="light"] .nav-auth-trigger{
-    color:#000000;
-    background:transparent;
-    border:1px solid #000000;
-}
-
-html[data-theme="light"] .nav-auth-name{
-    color:#000000;
-}
-
-html[data-theme="light"] .theme-toggle{
-    border-color:#000000;
-    color:#000000;
-}
-
-html[data-theme="light"] .section-tag{
-    color:#7a5c00;
-}
-
-html[data-theme="light"] .hero-title{
-    font-family:'DM Sans','Inter',sans-serif;
-    font-weight:500;
-    text-transform:none;
-    letter-spacing:-.016em;
-    color:#000000;
-}
-
-html[data-theme="light"] .hero-description{
-    color:#707070;
-}
-
-html[data-theme="light"] .feature-card{
-    background:#f8f5ed;
-    border-color:#000000;
-}
-
-html[data-theme="light"] .feature-card h3,
-
-html[data-theme="light"] .feature-card p{
-    color:#707070;
-}
-
-html[data-theme="light"] .ghost-btn{
-    border-color:#000000;
-    color:#000000;
-    font-weight:500;
-}
-
-html[data-theme="light"] .ghost-btn:hover{
-    background:#000000;
-    color:#f8f5ed;
-}
-
-html[data-theme="light"] .footer{
-    background:#f8f5ed;
-    border-top:1px solid #000000;
-}
-
-html[data-theme="light"] .footer *{
-    color:#000000 !important;
-}
-
-html[data-theme="light"] .footer-links a{
-    color:#707070 !important;
 }
