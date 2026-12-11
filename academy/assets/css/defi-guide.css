@@ -1,53 +1,53 @@
-.staking-comparison {
+.guide-comparison {
     width: 100%;
     margin-block: var(--space-6);
     border-collapse: collapse;
 }
 
-.staking-comparison caption {
+.guide-comparison caption {
     margin-bottom: var(--space-3);
     text-align: left;
 }
 
-.staking-comparison th,
-.staking-comparison td {
+.guide-comparison th,
+.guide-comparison td {
     padding: var(--space-2);
     border-bottom: 1px solid var(--border);
     text-align: left;
 }
 
-.staking-flow-grid {
+.guide-flow-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-6);
     margin-bottom: var(--space-8);
 }
 
-.staking-flow {
+.guide-flow {
     margin: 0;
     padding: 0 0 0 var(--space-6);
     border-left: 1px solid var(--border);
 }
 
-.staking-flow li {
+.guide-flow li {
     margin-bottom: var(--space-4);
     padding: var(--space-3);
     border: 1px solid var(--border);
     border-radius: var(--radius-md, 12px);
 }
 
-.staking-flow li:last-child {
+.guide-flow li:last-child {
     margin-bottom: 0;
 }
 
-.staking-flow span {
+.guide-flow span {
     display: block;
     margin-top: var(--space-1);
     color: var(--text-secondary);
 }
 
 @media (max-width: 640px) {
-    .staking-flow-grid {
+    .guide-flow-grid {
         grid-template-columns: 1fr;
     }
 
@@ -61,7 +61,7 @@
         overflow-wrap: anywhere;
     }
 
-    .staking-comparison {
+    .guide-comparison {
         table-layout: fixed;
         overflow-wrap: anywhere;
         font-size: var(--text-sm);
@@ -77,6 +77,10 @@
 }
 
 @media (max-width: 640px) {
+    .hero-title {
+        font-size: clamp(2.75rem, 14vw, 4rem);
+    }
+
     .hero-grid {
         grid-template-columns: minmax(0, 1fr);
     }
